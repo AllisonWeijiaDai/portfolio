@@ -527,5 +527,148 @@
     "height": 971,
     "carouselFit": "cover",
     "monochrome": false
+  },
+  {
+    "id": "metallens",
+    "group": "build",
+    "title": "Can AI read a black metal logo that even fans can’t?",
+    "category": "AI prototype",
+    "year": "Personal project",
+    "summary": "MetalLens: point a camera at an unreadable band logo or album cover and find out who it is.",
+    "description": [
+      "Extreme metal logos are famously hard to read: spiky, symmetrical, and often more art than text. Image search and text recognition usually fail on them, so fans identify bands the slow way, by guessing candidates and checking them against Metal Archives and Discogs. MetalLens asks whether a multimodal model with live web search can do the same."
+    ],
+    "sections": [
+      {
+        "heading": "How it works",
+        "paragraphs": [
+          "You take or upload a photo. Gemini reads the image and proposes several candidate bands or albums from the logo shapes or the cover art, then checks each one with Google Search against sources such as Metal Archives and Discogs. It returns a match only when the evidence is strong; otherwise it says it isn’t sure. Results include the band’s background and subgenre and links to the sources it used, and lookups are saved on the device."
+        ]
+      },
+      {
+        "heading": "Designing for trust",
+        "paragraphs": [
+          "A confident wrong answer is worse than “not sure”, because it teaches people to stop trusting the tool. So the prompt and the output were designed around precision: commit only with evidence, and show the sources so people can check."
+        ]
+      },
+      {
+        "heading": "Testing it like a study",
+        "paragraphs": [
+          "Instead of tuning by feel, I built an evaluation harness: a labeled set of test photos ranging from famous album covers to art-only covers, extreme logos and photos with no band at all, scored for accuracy, precision (correct among the answers it gave) and coverage (how often it answered).",
+          "Early runs compared three Gemini models. The newest Pro model read 5 of 6 hard logos with no wrong answers, but took about 37 seconds a photo, against about 14 for the original Flash model, which missed the one hard logo in its run. Those runs used partly different photo sets, so they point to a trade-off rather than a final ranking: accuracy against the wait a person will tolerate with a camera in their hand."
+        ]
+      },
+      {
+        "heading": "Shipping it responsibly",
+        "paragraphs": [
+          "The first deployed version bundled the API key into the web page. I moved every model call into a server function so the key never reaches the browser, and added a daily lookup limit to control cost."
+        ]
+      }
+    ],
+    "figures": [],
+    "facts": [
+      [
+        "Role",
+        "Designer and developer"
+      ],
+      [
+        "Stack",
+        "React, TypeScript, Vercel, Gemini with Search grounding"
+      ],
+      [
+        "Evaluation",
+        "Labeled test set: accuracy, precision, coverage"
+      ],
+      [
+        "Status",
+        "Live demo"
+      ]
+    ],
+    "resources": [
+      {
+        "href": "https://metalidentifier.vercel.app/",
+        "label": "Live demo"
+      },
+      {
+        "href": "https://github.com/AllisonWeijiaDai/metalidentifier",
+        "label": "Source on GitHub"
+      }
+    ],
+    "cover": "media/metallens.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
+  },
+  {
+    "id": "macrominimal",
+    "group": "build",
+    "title": "Can AI make logging a meal take seconds, not minutes?",
+    "category": "AI prototype",
+    "year": "Personal project",
+    "summary": "MacroMinimal: a minimalist calorie and macro tracker with label scanning, voice logging and an AI coach.",
+    "description": [
+      "Food logging is tedious, and tedious habits get dropped. MacroMinimal is a calorie and macro tracker built around one question: how much of the typing can AI take over while the person stays in control of what gets logged?"
+    ],
+    "sections": [
+      {
+        "heading": "Three ways to log",
+        "paragraphs": [
+          "Scan a nutrition label with the camera, search a food database, or just say what you ate. Voice is transcribed with Whisper, then Gemini splits the meal into separate items with estimated macros."
+        ]
+      },
+      {
+        "heading": "AI proposes, the person decides",
+        "paragraphs": [
+          "Every item the AI produces lands in a confirmation list: you tick, edit or delete each one before anything is saved. Serving sizes convert between units automatically, recipes can be built once and reused, and a whole day can be copied forward."
+        ]
+      },
+      {
+        "heading": "Seeing the pattern",
+        "paragraphs": [
+          "The dashboard shows calories and macros against targets set with a goal calculator, and tapping a macro shows which foods contributed most to it. Weight is tracked as a trend, and an AI coach answers questions using the person’s own logs as context."
+        ]
+      },
+      {
+        "heading": "Built for real use",
+        "paragraphs": [
+          "Accounts and data live in Supabase, and every AI call goes through server functions that require a signed-in session, so API keys never reach the browser."
+        ]
+      }
+    ],
+    "figures": [],
+    "facts": [
+      [
+        "Role",
+        "Designer and developer"
+      ],
+      [
+        "Stack",
+        "React, Supabase, Vercel, Gemini, Whisper"
+      ],
+      [
+        "Features",
+        "Label scan, voice logging, recipes, AI coach"
+      ],
+      [
+        "Status",
+        "Live demo (sign-in required)"
+      ]
+    ],
+    "resources": [
+      {
+        "href": "https://macrotracker-three.vercel.app/",
+        "label": "Live demo"
+      },
+      {
+        "href": "https://github.com/AllisonWeijiaDai/macrotracker",
+        "label": "Source on GitHub"
+      }
+    ],
+    "cover": "media/macrominimal.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
   }
 ]

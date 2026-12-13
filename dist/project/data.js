@@ -3,6 +3,7 @@ import { siteURL, projectIds } from '../assets/site.js';
 export const groups = [
  {id:'product',label:'Product research',labelZh:'Product research'},
  {id:'academic',label:'Academic research',labelZh:'Academic research'},
+ {id:'build',label:'Built with AI',labelZh:'Built with AI'},
 ];
 let catalog;
 function validate(rows) {

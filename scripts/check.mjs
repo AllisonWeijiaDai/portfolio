@@ -61,7 +61,7 @@ const rows=JSON.parse(await readFile(resolve(dist,'content/projects.json'),'utf8
 if(rows.length!==projectIds.length)throw Error('Unexpected project count');
 for(const [index,row] of rows.entries()){
  if(row.id!==projectIds[index])throw Error('Catalog order differs from site.js: '+row.id);
- if(!/^media\/[a-z0-9-]+\.webp$/.test(row.cover)||!['product','academic'].includes(row.group))throw Error('Invalid cover: '+row.id);
+ if(!/^media\/[a-z0-9-]+\.webp$/.test(row.cover)||!['product','academic','build'].includes(row.group))throw Error('Invalid cover: '+row.id);
  await readFile(resolve(dist,row.cover));
 }
 const home=await readFile(resolve(dist,'index.html'),'utf8');
