@@ -1,36 +1,78 @@
-// About: a static, full-page section. The three columns sit at the top and their
-// rows rise in as they scroll into view. The pinned statement animation now
-// lives on its own screen before Selected work (home/statements.js).
+// About: the three columns sit side by side on one pinned screen. Scrolling
+// through the section reveals their rows one line at a time; scrolling back
+// hides them again. Phones, where three columns can't fit, stack the columns
+// and reveal rows as they scroll into view.
 import { pageScroll as scroll } from '../assets/page-scroll.js';
+import { phone } from '../assets/device-mode.js';
 
 const scene = document.querySelector('#profile');
+const stage = scene.querySelector('.profile-stage');
+const group = scene.querySelector('.profile-columns');
+const credits = scene.querySelector('.profile-credits');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 scene.classList.add('profile-static');
 
-// Rows: headings, then each item in every column, revealed as it enters the view.
 const rows = [...scene.querySelectorAll('.profile-heading, .profile-photo, .profile-details > p, .profile-education > p, .profile-links > li, .profile-awards > li')];
 rows.forEach(row => row.classList.add('profile-row'));
-if (!reduced.matches && 'IntersectionObserver' in window) {
-  // During the device transition the section waits, hidden, under the last screen.
-  const hidden = () => document.documentElement.classList.contains('is-3d') && !scene.hasAttribute('data-active');
-  const observer = new IntersectionObserver(entries => {
-    // Rows that arrive together rise top to bottom, left to right, one line at a time.
-    const arriving = entries.filter(entry => entry.isIntersecting && !hidden())
-      .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left);
-    let line = -1, lastTop = -Infinity;
-    for (const entry of arriving) {
-      if (entry.boundingClientRect.top - lastTop > 12) { line++; lastTop = entry.boundingClientRect.top; }
-      entry.target.style.transitionDelay = `${Math.min(line, 14) * 110}ms`;
-      entry.target.classList.add('is-in');
-      observer.unobserve(entry.target);
-    }
+const pinned = () => !phone.matches && !reduced.matches;
+let lines = [], frame = 0;
+
+// Shrink the column group until it fits the screen without scrolling.
+function fit() {
+  group.style.setProperty('--about-scale', '1');
+  scene.classList.toggle('profile-pinned', pinned());
+  if (!pinned()) return;
+  const top = group.offsetTop;
+  const available = stage.clientHeight - top - (credits?.offsetHeight || 0) - 40;
+  const scale = Math.min(1.2, available / group.scrollHeight);
+  group.style.setProperty('--about-scale', scale.toFixed(4));
+}
+// Group rows into visual lines, top to bottom, so each line appears together.
+function measureLines() {
+  const placed = rows.map(row => ({ row, top: row.getBoundingClientRect().top - (row.classList.contains('is-in') ? 0 : 24) }));
+  placed.sort((a, b) => a.top - b.top);
+  lines = [];
+  for (const item of placed) {
+    const line = lines.at(-1);
+    if (line && item.top - line.top < 10) line.rows.push(item.row);
+    else lines.push({ top: item.top, rows: [item.row] });
+  }
+}
+function render() {
+  frame = 0;
+  if (!pinned()) return;
+  const hidden = document.documentElement.classList.contains('is-3d') && !scene.hasAttribute('data-active');
+  const travel = Math.max(1, scene.offsetHeight - stage.offsetHeight);
+  const progress = hidden ? -1 : (scrollY - (scene.getBoundingClientRect().top + scrollY)) / travel;
+  lines.forEach((line, index) => {
+    // The first line shows on arrival; the rest are spread over the scroll.
+    const threshold = index === 0 ? -.001 : index / lines.length * .85;
+    const shown = progress > threshold;
+    line.rows.forEach(row => row.classList.toggle('is-in', shown));
+  });
+}
+const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
+function layout() { fit(); measureLines(); if (pinned()) render(); else observeAll(); }
+
+// Phone and reduced-motion fallback: reveal rows as they enter the view.
+let observer;
+function observeAll() {
+  if (reduced.matches || !('IntersectionObserver' in window)) { rows.forEach(row => row.classList.add('is-in')); return; }
+  observer ??= new IntersectionObserver(entries => {
+    const hidden = document.documentElement.classList.contains('is-3d') && !scene.hasAttribute('data-active');
+    for (const entry of entries) if (entry.isIntersecting && !hidden) { entry.target.classList.add('is-in'); observer.unobserve(entry.target); }
   }, { rootMargin: '0px 0px -8% 0px' });
-  rows.forEach(row => observer.observe(row));
-  new MutationObserver(() => {
-    if (hidden()) return;
-    rows.filter(row => !row.classList.contains('is-in')).forEach(row => { observer.unobserve(row); observer.observe(row); });
-  }).observe(scene, { attributes: true, attributeFilter: ['data-active'] });
-} else rows.forEach(row => row.classList.add('is-in'));
+  rows.filter(row => !row.classList.contains('is-in')).forEach(row => { observer.unobserve(row); observer.observe(row); });
+}
+
+addEventListener('scroll', schedule, { passive: true });
+addEventListener('journey:scroll', schedule);
+addEventListener('resize', layout, { passive: true });
+new MutationObserver(() => { if (pinned()) schedule(); else observeAll(); }).observe(scene, { attributes: true, attributeFilter: ['data-active'] });
+phone.addEventListener('change', layout);
+reduced.addEventListener('change', layout);
+document.fonts.ready.then(layout);
+layout();
 
 const clock = document.querySelector('#beijing-time');
 const timeFormat = new Intl.DateTimeFormat('en-GB', {

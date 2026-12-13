@@ -31,28 +31,31 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 }
 @media (prefers-reduced-motion:reduce){.home-nav a{transition:none}}
 
-/* About: a static page. Three columns start at the top and fill the width; each
-   row rises in as it scrolls into view (profile.js adds .is-in). */
-.profile-static { height: auto; --profile-body-size: 16px; --profile-leading: 24px; --profile-block-gap: 28px; --profile-item-gap: 22px; }
-.profile-static .profile-stage { position: relative; height: auto; min-height: 100svh; padding: clamp(72px, 12svh, 136px) var(--profile-gutter) 40px; overflow: visible; }
+/* About: three columns side by side on one pinned screen; rows appear line by
+   line as the section scrolls (profile.js). Phones stack the columns instead. */
+.profile-static { height: auto; --profile-body-size: 15px; --profile-leading: 22px; --profile-block-gap: 24px; --profile-item-gap: 18px; }
+.profile-static .profile-stage { position: relative; height: auto; min-height: 100svh; padding: clamp(56px, 10svh, 120px) var(--profile-gutter) 40px; overflow: visible; }
+.profile-static.profile-pinned { height: 260svh; }
+.profile-static.profile-pinned .profile-stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
 .profile-static :is(.profile-opening, .profile-dots) { display: none; }
-.profile-static .profile-columns { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 4vw, 72px); }
+.profile-static .profile-columns { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px clamp(20px, 4vw, 72px); }
+.profile-static.profile-pinned .profile-columns { transform: scale(var(--about-scale, 1)); transform-origin: 0 0; width: calc(100% / var(--about-scale, 1)); }
 .profile-static .profile-column { grid-column: auto !important; transform: none !important; display: block; }
 .profile-static .profile-details { display: block; }
 .profile-static :is(.profile-heading-label, .profile-details) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-.profile-static .profile-heading { font-size: 13px; margin-bottom: 36px; }
+.profile-static .profile-heading { font-size: 13px; margin-bottom: 32px; }
 .profile-static .profile-heading::before { opacity: 1; }
-.profile-static .profile-details .profile-name { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+.profile-static .profile-details .profile-name { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; }
 .profile-static .profile-awards { display: grid; gap: var(--profile-item-gap); }
-.profile-static .profile-education, .profile-static .profile-details .profile-timezone { margin-top: 32px !important; padding-top: 0 !important; }
-.profile-photo { display: block; width: 112px; height: 140px; object-fit: cover; border-radius: 2px; margin-bottom: 20px; }
-.profile-row { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--vi-motion-ease), transform .7s var(--vi-motion-ease); }
+.profile-static .profile-education, .profile-static .profile-details .profile-timezone { margin-top: 28px !important; padding-top: 0 !important; }
+.profile-photo { display: block; width: 104px; height: 130px; object-fit: cover; border-radius: 2px; margin-bottom: 18px; }
+.profile-row { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--vi-motion-ease), transform .6s var(--vi-motion-ease); }
 .profile-row.is-in { opacity: 1; transform: none; }
-.profile-credits { margin: 96px 0 0; font-size: 12px; line-height: 1.5; color: var(--profile-muted, #8a8a86); max-width: 80ch; }
+.profile-credits { margin: 72px 0 0; font-size: 12px; line-height: 1.5; color: var(--profile-muted, #8a8a86); max-width: 90ch; }
+.profile-static.profile-pinned .profile-credits { position: absolute; left: var(--profile-gutter); right: var(--profile-gutter); bottom: 16px; margin: 0; }
 .profile-credits a { text-decoration: underline; text-underline-offset: 2px; }
 .profile-credits a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
-@media (max-width: 860px) { .profile-static .profile-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .profile-static .profile-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width:700px) and (max-aspect-ratio:3/4) { .profile-static .profile-columns { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .profile-row { opacity: 1; transform: none; transition: none; } }
 
 /* The statements screen between the brain flight and Selected work. */
