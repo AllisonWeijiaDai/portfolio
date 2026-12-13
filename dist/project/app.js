@@ -208,7 +208,7 @@ async function navigate(next, index = active, { push = true, initial = false, re
     } else if (restore) {
       visit = restore;
     }
-    if (!initial) await animateParts(true, { includeHeader: playIntro, duration: playIntro ? 1000 : 750 });
+    if (!initial) await animateParts(true, { includeHeader: playIntro, duration: playIntro ? 700 : 550 });
     if (!initial) document.body.dataset.switching = 'true';
     if (playIntro) setEntering(true);
     commit(next, index);

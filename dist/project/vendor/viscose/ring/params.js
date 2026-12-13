@@ -72,26 +72,27 @@ export function defaultParams(count) {
     holdAfter: 0,
     loaderChase: 0.18,
     loaderBottom: 1, // vh
-    loaderOut: 0.45, // seconds to fade once the hold lets go
+    loaderOut: 0.3, // seconds to fade once the hold lets go
 
     // -- entry timing ----------------------------------------------------
-    stagger: 0.34,
-    launchTime: 1.95,
+    // Shortened by about 40% from the template's values for a quicker intro.
+    stagger: 0.2,
+    launchTime: 1.2,
     spreadEase: "power2.out",
-    spreadTime: 3.6,
+    spreadTime: 2.2,
     // Where the ring goes once formed. stageAt is a fraction of the spread, so
     // 0.5 starts the move midway through the ring drawing.
     stageAt: 0.7,
     spinTurns: 1,
-    spinTime: 2.6,
+    spinTime: 1.6,
     spinEase: "power2.inOut",
     spinDelay: 0,
     posX: -2, // fraction of half the viewport width
     posY: 0,
     endScale: 4.46,
-    moveTime: 2.2,
+    moveTime: 1.35,
     moveEase: "power2.inOut",
-    moveDelay: 0.2,
+    moveDelay: 0.1,
 
     // -- scroll / drag / click, live once the entry finishes --------------
     scrollSpeed: 0.0022, // rad/s of angular velocity per px of wheel delta
@@ -112,12 +113,12 @@ export function defaultParams(count) {
     textTracking: 0, // em
     textColor: "#0a0a0a",
     textAt: 0.42, // fraction of the spread
-    textTime: 0.95,
+    textTime: 0.6,
     textStagger: 0.015,
     textEase: "power4.out",
     textOut: true,
     textOutAt: -0.5, // seconds relative to the ring landing; negative = early
-    textOutTime: 0.7,
+    textOutTime: 0.45,
     textOutEase: "power2.in",
 
     // -- the meta either side of the ring --------------------------------
