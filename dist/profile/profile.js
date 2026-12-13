@@ -89,17 +89,6 @@ reduced.addEventListener('change', layout);
 document.fonts.ready.then(layout);
 layout();
 
-const clock = document.querySelector('#beijing-time');
-const timeFormat = new Intl.DateTimeFormat('en-GB', {
-  timeZone: 'America/Chicago', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false,
-});
-function updateClock() {
-  const now = new Date();
-  clock.textContent = timeFormat.format(now);
-  clock.dateTime = now.toISOString();
-  setTimeout(updateClock, 1000 - now.getMilliseconds() + 10);
-}
-updateClock();
 
 function goProfile(focus = false) {
   scroll.to(scene, { onComplete: focus ? () => scene.focus({ preventScroll: true }) : undefined });
