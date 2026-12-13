@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="/vi/tokens.css"><link rel="stylesheet" href="/vi/icons.css"><link rel="stylesheet" href="/vi/base.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    html{background:#fbfbf8}#home-loader{display:none}
+    html[data-intro] #home-loader{display:block;position:fixed;inset:0;z-index:100;background:#fbfbf8;color:#1a1a18}
+    html[data-intro="loading"] main,html[data-intro="error"] main{visibility:hidden}
+    html[data-intro] .journey-skip{visibility:hidden}
+    html[data-entry="fields"],html[data-entry="fields"] body,
+    html[data-fields-restore],html[data-fields-restore] body{background:var(--vi-surface)}
+    html[data-entry="fields"] .journey-track{background:var(--vi-surface)}
+    html[data-entry="fields"] .homepage{visibility:hidden!important}
+    html[data-entry="fields"] main{opacity:0;pointer-events:none}
+    .loader-number{position:absolute;left:27.3%;top:5.5%;transform:translateX(-50%);font:400 clamp(90px,13.2vw,210px)/1 var(--vi-font-ui);letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:#d6d6cf}
+    .loader-error{position:absolute;left:8%;bottom:8%;font:13px/1.6 var(--vi-font-ui)}
+    .loader-error[hidden]{display:none}
+  </style>
+  <script src="/assets/boot.js"></script>
+  <meta name="theme-color" content="#fbfbf8"><meta name="description" content="Allison Weijia Dai, UX researcher and psychology PhD candidate at the University of Minnesota Twin Cities: case studies in AI insight design, personalization, onboarding research and longitudinal methods.">
+  <title>Allison Weijia Dai, UX research portfolio</title><link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/home/style.css"><link rel="stylesheet" href="/assets/journey.css"><link rel="stylesheet" href="/fields/fields.css"><link rel="stylesheet" href="/assets/catalog/vendor/lenis.css"><link rel="stylesheet" href="/profile/profile.css">
+  <link rel="stylesheet" href="/home/intro.css">
+  <link rel="stylesheet" href="/transition/integrated.css">
+  <link rel="stylesheet" href="/home/hero.css">
+  <script type="module" src="/project/entry.js"></script>
+  <script type="module" src="/home/intro.js"></script><script type="module" src="/profile/profile.js"></script>
+  <script type="module" src="/vi/page-motion.js"></script>
+  <meta name="author" content="Allison Weijia Dai">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Allison Weijia Dai, UX research portfolio">
+  <meta property="og:description" content="Allison Weijia Dai, UX researcher and psychology PhD candidate at the University of Minnesota Twin Cities: case studies in AI insight design, personalization, onboarding research and longitudinal methods.">
+</head>
+<body>
+  <div id="home-loader" role="progressbar" aria-label="Loading homepage" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="loader-number" aria-hidden="true">00</span>
+    <div class="loader-error" role="alert" hidden><p>Unable to finish loading. Please try again.</p><button type="button">Retry</button></div>
+  </div>
+  <a class="journey-skip" href="#fields">Skip to selected work</a>
+  <main>
+  <div id="journey">
+    <div class="journey-viewport">
+      <div class="journey-track">
+        <section class="homepage" aria-label="Allison Weijia Dai, introduction">
+          <div id="stage" aria-label="A slowly turning brain made of points">
+            <canvas id="cloud" role="img" aria-label="Brain point cloud. Points near the pointer scatter while it moves, then return."></canvas>
+            <p id="status" role="status">Loading…</p>
+          </div>
+          <nav class="home-nav" aria-label="Sections"><a href="#fields">Work</a><a href="#profile" data-profile-link>About</a></nav>
+          <div id="greeting" class="greeting" data-language="en">
+            <h1 id="heading"><span class="hello">Hello,</span><span class="name">I’m Allison</span></h1>
+            <p class="greeting-line">I study how minds work, and use that to build products that help real people.</p>
+            <p class="greeting-role">UX researcher and psychology PhD candidate, University of Minnesota Twin Cities</p>
+          </div>
+          <p class="enter-fields"><span id="explore-label">Scroll to explore</span></p>
+        </section>
+        <section id="fields" class="fields selected-work" lang="en" aria-labelledby="fields-title" inert>
+          <div class="fields-layout">
+          <header class="fields-header"><h2 id="fields-title" aria-label="Method follows the question."><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="0">M</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="1">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="2">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="3">h</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="4">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="5">d</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="6">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="7">f</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="8">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="9">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="10">l</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="11">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="12">w</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="13">s</span></span></span><span class="fields-prompt-line" aria-hidden="true"><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="14">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="15">h</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="16">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="17">&nbsp;</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="18">q</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="19">u</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="20">e</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="21">s</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="22">t</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="23">i</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="24">o</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="25">n</span></span><span class="fields-prompt-mask"><span class="fields-prompt-char" data-prompt-char="26">.</span></span></span></h2></header>
+          <p class="selected-work-label">Selected work</p>
+          <nav class="field-grid" aria-label="Selected work">
+            <a class="field" data-work="coding-system" href="/project/about/?project=coding-system" aria-label="Journal insight coding, view project">
+              <span class="field-number" aria-hidden="true">01</span>
+              <div class="field-content"><h3 class="field-title">Journal insight coding</h3><p class="field-description"><span class="field-copy-line">Teaching an AI to read</span><span class="field-copy-line">a journal like a psychologist.</span></p></div>
+              <div class="field-image"><img src="/media/coding-system.webp" srcset="/media/coding-system-small.webp 768w, /media/coding-system.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+            <a class="field" data-work="goals" href="/project/about/?project=goals" aria-label="Personalized goals, view project">
+              <span class="field-number" aria-hidden="true">02</span>
+              <div class="field-content"><h3 class="field-title">Personalized goals</h3><p class="field-description"><span class="field-copy-line">Goals that fit the person,</span><span class="field-copy-line">not the template.</span></p></div>
+              <div class="field-image"><img src="/media/goals.webp" srcset="/media/goals-small.webp 768w, /media/goals.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+            <a class="field" data-work="onboarding" href="/project/about/?project=onboarding" aria-label="Onboarding study, view project">
+              <span class="field-number" aria-hidden="true">03</span>
+              <div class="field-content"><h3 class="field-title">Onboarding study</h3><p class="field-description"><span class="field-copy-line">Two onboarding flows,</span><span class="field-copy-line">one clear winner.</span></p></div>
+              <div class="field-image"><img src="/media/onboarding.webp" srcset="/media/onboarding-small.webp 768w, /media/onboarding.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+            <a class="field" data-work="dissertation" href="/project/about/?project=dissertation" aria-label="Goal coherence, view project">
+              <span class="field-number" aria-hidden="true">04</span>
+              <div class="field-content"><h3 class="field-title">Goal coherence</h3><p class="field-description"><span class="field-copy-line">Do people whose goals</span><span class="field-copy-line">fit together live better?</span></p></div>
+              <div class="field-image"><img src="/media/dissertation.webp" srcset="/media/dissertation-small.webp 768w, /media/dissertation.webp 1620w" sizes="(max-width: 520px) 22.75vw, (max-width: 1100px) 24.5vw, min(18.75vw, 28.125vh)" alt="" width="240" height="144" decoding="async"></div>
+            </a>
+          </nav>
+          <a class="all-work" href="/project/" aria-label="All work"><span class="all-work-label">All work</span><span class="vi-icon" data-icon="arrow-up-right" aria-hidden="true"></span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <section id="device-story" class="device-story" aria-label="Work to About" hidden>
+    <div class="story-stage">
+      <div class="screen-layer screen-layer--opening"><div id="opening-page" class="real-fields"></div></div>
+      <div class="screen-layer screen-layer--destination" aria-hidden="true"><div class="profile-arrival"><i class="arrival-seed"></i></div></div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+    </div>
+  </section>
+  <section id="profile" class="profile-scene" aria-label="About Allison" tabindex="-1">
+    <div class="profile-stage">
+      <div class="profile-opening" aria-hidden="true"></div>
+      <div class="profile-dots" aria-hidden="true"><i class="profile-dot"></i><i class="profile-dot"></i><i class="profile-dot"></i></div>
+      <div class="profile-columns">
+        <section class="profile-column profile-column--connect" aria-labelledby="connect-title">
+          <h2 class="profile-heading" id="connect-title"><span class="profile-heading-label">Connect</span></h2>
+          <div class="profile-details">
+            <ul class="profile-links">
+              <li><a href="https://www.linkedin.com/in/allison-weijia-d-966055154" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+              <li><a href="https://github.com/AllisonWeijiaDai" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+              <li><button id="open-wechat" type="button" aria-haspopup="dialog" aria-controls="wechat-dialog">Pre-registrations</button></li>
+            </ul>
+            <p class="profile-timezone">Open to UX research<br>internships for<br>summer 2027.</p>
+          </div>
+        </section>
+        <section class="profile-column profile-column--background" aria-labelledby="background-title">
+          <h2 class="profile-heading" id="background-title"><span class="profile-heading-label">Background</span></h2>
+          <div class="profile-details">
+            <img class="profile-photo" src="/media/allison.webp" alt="Allison Weijia Dai" width="640" height="800" decoding="async">
+            <p class="profile-name">Allison Weijia Dai</p>
+            <p class="profile-role">UX researcher and psychology PhD candidate</p>
+            <p class="profile-year">University of Minnesota Twin Cities</p>
+            <p class="profile-location"><span class="profile-country">Minneapolis: </span><time id="beijing-time" class="profile-clock" aria-label="Current time in Minneapolis">--:--</time></p>
+            <div class="profile-education">
+              <p>Psychological and AI layer designer<span>EpicTopia: Epico journaling and goal-setting apps</span></p>
+              <p>Teaching<span>Lab sections for undergraduate statistics</span></p>
+            </div>
+          </div>
+        </section>
+        <section class="profile-column profile-column--recognition" aria-labelledby="recognition-title">
+          <h2 class="profile-heading" id="recognition-title"><span class="profile-heading-label">Research toolkit</span></h2>
+          <div class="profile-details">
+            <ul class="profile-awards">
+              <li><strong>Qualitative</strong><span>Interviews, contextual inquiry, usability testing</span></li>
+              <li><strong>Quantitative</strong><span>Survey design, psychometrics, SEM, longitudinal models</span></li>
+              <li><strong>Data and AI</strong><span>SQL, R, LLM prompt design</span></li>
+              <li><strong>Training</strong><span>Personality psychology at Minnesota</span></li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <div class="profile-statements" aria-label="About Allison">
+        <p class="profile-statement"><strong>UX research is about people, and people are what I study.</strong> In my PhD I research how identity, goals and emotions shape how people feel over time.</p>
+        <p class="profile-statement"><strong>At EpicTopia I bring that into AI products people use every day.</strong> I design how the AI reads journals and plans goals, and I test those designs with the people who use them.</p>
+        <p class="profile-statement"><strong>Every method answers a different question.</strong> Interviews show why, surveys show how many, and longitudinal data show what changes. <strong>What should we learn about your users?</strong></p>
+      </div>
+      <p class="profile-credits">Brain model: Nevit Dilmen, <a href="https://3d.nih.gov/entries/3DPX-002739" target="_blank" rel="noopener noreferrer">NIH 3D</a>, CC BY. Site built on <a href="https://github.com/orocoa/orocoa_web" target="_blank" rel="noopener noreferrer">orocoa_web</a> (MIT); device models by Poimandres (MIT) and ArjB (CC BY 4.0).</p>
+    </div>
+  </section>
+  </main>
+  <dialog class="wechat-dialog" id="wechat-dialog" aria-labelledby="wechat-title" data-lenis-prevent>
+    <div class="wechat-dialog-header"><h2 id="wechat-title">Pre-registrations</h2><button class="wechat-close vi-icon-control" type="button" aria-label="Close pre-registrations" autofocus><span class="vi-icon" data-icon="close" aria-hidden="true"></span></button></div>
+    <ul class="profile-repositories"><li><a href="https://osf.io/u49q3" target="_blank" rel="noopener noreferrer">Studies 1A and 1B, identity ↗</a></li><li><a href="https://osf.io/adn5s" target="_blank" rel="noopener noreferrer">Study 2, goals ↗</a></li><li><a href="https://osf.io/6hwzk/" target="_blank" rel="noopener noreferrer">Study 3, values ↗</a></li></ul>
+    <p class="wechat-handle">Dissertation pre-registrations on OSF.</p>
+  </dialog>
+  <noscript><p>Browse the <a href="/project/">project index</a>.</p></noscript>
+</body>
+</html>

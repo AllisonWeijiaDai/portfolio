@@ -1,0 +1,38 @@
+/* Allison's opening screen: a light page, a point-cloud brain on the right and
+   the greeting on the left. Loaded after the template's home styles. */
+:root{--hero-paper:#fbfbf8;--hero-ink:#1a1a18;--hero-soft:#6b6b66;--hero-blue:#2340d8;color-scheme:light}
+html,body,html[data-intro] body{background:var(--hero-paper)}
+.journey-track>.homepage,.homepage,#stage{background:var(--hero-paper)}
+#status{color:var(--hero-soft);font-size:14px;left:max(7vw,16px)}
+#cloud{cursor:crosshair}
+.greeting{left:max(7vw,16px);top:50%;transform:translateY(-55%);max-width:min(92vw,980px);color:var(--hero-ink)}
+.hello,.name{color:var(--hero-ink)}
+.homepage h1{font-weight:600}
+.hello{font-size:clamp(56px,11vw,170px);line-height:.98;letter-spacing:-.045em}
+.name{font-size:clamp(30px,5.6vw,86px);line-height:1.05;letter-spacing:-.03em;margin-top:6px}
+.greeting-line{margin:24px 0 0;max-width:30ch;font-size:clamp(17px,1.6vw,22px);line-height:1.4;color:var(--hero-ink);white-space:normal}
+.greeting-role{margin:12px 0 0;max-width:42ch;font-size:clamp(14px,1.1vw,16px);line-height:1.5;color:var(--hero-soft);white-space:normal}
+.scramble-glyph.is-fading{color:var(--hero-ink)}
+/* The copy of the greeting that sits over the brain, clipped to its outline. */
+.greeting-overlap{pointer-events:none;z-index:3;clip-path:polygon(0 0,0 0,0 0)}
+.greeting-overlap :is(.hello,.name,.greeting-line,.greeting-role),.greeting-overlap .scramble-glyph.is-fading{color:var(--hero-blue)}
+html[data-intro="loading"] .greeting-overlap,html[data-intro="morphing"] .greeting-overlap{visibility:hidden}
+.home-nav{position:absolute;z-index:5;top:0;right:0;display:flex;gap:20px;padding:18px max(5vw,16px);opacity:var(--home-chrome-opacity,1)}
+.home-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:15px;color:var(--hero-soft);transition:color .18s ease}
+.home-nav a:hover{color:var(--hero-blue)}
+.home-nav a:focus-visible,.enter-fields a:focus-visible{outline:2px solid var(--hero-blue);outline-offset:4px;transition:none}
+html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visibility:hidden}
+.enter-fields{font-size:14px;letter-spacing:0;color:var(--hero-soft)}
+.enter-fields:hover{color:var(--hero-ink)}
+.home-whiteout{position:absolute;inset:0;z-index:6;background:var(--vi-surface);opacity:0;pointer-events:none}
+@media (max-width:700px){
+  .greeting{top:clamp(72px,11vh,104px);transform:none}
+  .greeting-line{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){.home-nav a{transition:none}}
+
+/* Profile additions: portrait and credits. */
+.profile-photo{display:block;width:88px;height:110px;object-fit:cover;border-radius:2px;margin-bottom:18px}
+.profile-credits{position:absolute;left:var(--profile-margin,5vw);right:var(--profile-margin,5vw);bottom:14px;margin:0;font-size:12px;line-height:1.5;color:var(--profile-muted,#8a8a86)}
+.profile-credits a{text-decoration:underline;text-underline-offset:2px}
+.profile-credits a:focus-visible{outline:1px solid currentColor;outline-offset:3px}

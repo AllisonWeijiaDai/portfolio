@@ -1,0 +1,17 @@
+{
+  "name": "allison-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UX research portfolio of Allison Weijia Dai, built on the orocoa_web template (MIT).",
+  "keywords": ["portfolio", "ux-research", "threejs"],
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/check.mjs && node scripts/build-demo.mjs",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

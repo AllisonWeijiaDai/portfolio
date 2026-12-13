@@ -1,0 +1,163 @@
+[
+  {
+    "id": "coding-system",
+    "group": "product",
+    "title": "Teaching an AI to read a journal like a psychologist",
+    "category": "AI and UX research",
+    "year": "Epico, EpicTopia",
+    "summary": "The Narrative-Affective Coding System behind Epico’s AI insights.",
+    "description": [
+      "Epico promises people insight from their own journals. Analyzing 5,000 entries from 20 long-term users in SQL, plus about 15 contextual inquiries, showed that only about 10% of entries were reflective: people write to process what happened, and one entry often holds a nourishing moment and a draining one side by side.",
+      "So I built the framework around events, not entries. Each event gets an emotion and a separate energy code, with a flag when the two diverge. A first version let the AI name emotions freely; when I interviewed 7 core users, some said the insights sounded right but told them nothing new. Version 2 uses 16 primary and 51 specific emotions, each quoting its evidence and linked to the event that triggered it.",
+      "I wrote the prompts that turn chain reactions, thinking habits and spillover across weeks of entries into insights, using the person’s own words and never a diagnosis. Retested with the same users, version 2 pointed to connections they hadn’t made themselves. I built it with our UX designer and engineer, who rebuilt the data model around events."
+    ],
+    "facts": [
+      [
+        "Role",
+        "Psychological and AI layer designer"
+      ],
+      [
+        "Team",
+        "UX designer, engineer, founders"
+      ],
+      [
+        "Methods",
+        "SQL, contextual inquiry, interviews"
+      ],
+      [
+        "Outcome",
+        "Event-centric AI insights"
+      ]
+    ],
+    "resources": [],
+    "cover": "media/coding-system.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
+  },
+  {
+    "id": "goals",
+    "group": "product",
+    "title": "Goals that fit the person, not the template",
+    "category": "Personalization research",
+    "year": "EpicTopia goal-setting app",
+    "summary": "Big Five personality measures in onboarding, so an AI coach plans goals around who someone is.",
+    "description": [
+      "EpicTopia’s goal-setting app uses AI to coach people toward their goals. But the same goal means different things to different people: “grow my professional network” energizes one person and exhausts another, and a plan that ignores that sets people up to quit.",
+      "I designed and tested a goal-matching questionnaire for onboarding built on Big Five personality measures, using qualitative coding of how people describe their goals and psychometric checks on the measure. The profile goes to the AI with every goal it plans. The plans on the cover are illustrative, not output from the app.",
+      "The theory is Cybernetic Big Five Theory: traits are differences in how people pursue goals. They don’t pick the goal; they shape which route feels sustainable. It is also where my PhD meets the product, since my dissertation studies how goals support or compete with each other."
+    ],
+    "facts": [
+      [
+        "Role",
+        "UX researcher, psychological designer"
+      ],
+      [
+        "Team",
+        "Design, product, engineering"
+      ],
+      [
+        "Methods",
+        "Big Five, questionnaire design, psychometrics"
+      ],
+      [
+        "Outcome",
+        "Personality-aware AI coaching"
+      ]
+    ],
+    "resources": [],
+    "cover": "media/goals.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
+  },
+  {
+    "id": "onboarding",
+    "group": "product",
+    "title": "Two onboarding flows, one clear winner",
+    "category": "Evaluative research",
+    "year": "Epico, EpicTopia",
+    "summary": "Three rounds of research turned a preference debate into an evidence-based choice.",
+    "description": [
+      "Epico asks people to share something personal on day one. The team had two onboarding concepts and no evidence about which would help new users feel comfortable enough to start writing.",
+      "Discovery interviews asked what makes people hesitate; prototype interviews followed reactions to each concept step by step; a moderated comparison with 12 participants asked which complete flow felt smoother. Pre-launch, there wasn’t traffic for a powered A/B test, and watching sessions showed why a flow worked, not just that it did.",
+      "Flow B was rated 3.8 out of 5 against 2.2 for Flow A, and the team adopted it with an explainable reason instead of a preference vote. Next I’d check the choice after launch against onboarding completion and first entries written."
+    ],
+    "facts": [
+      [
+        "Role",
+        "UX research intern"
+      ],
+      [
+        "Team",
+        "Founders, design, engineering"
+      ],
+      [
+        "Methods",
+        "Interviews, moderated comparison"
+      ],
+      [
+        "Outcome",
+        "Flow B shipped"
+      ]
+    ],
+    "resources": [],
+    "cover": "media/onboarding.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
+  },
+  {
+    "id": "dissertation",
+    "group": "academic",
+    "title": "Do people whose goals fit together live better?",
+    "category": "PhD research",
+    "year": "University of Minnesota",
+    "summary": "A pre-registered, multi-method dissertation on identity, goals and well-being over time.",
+    "description": [
+      "I developed Cybernetic Identity Theory, which treats identity as the part of personality that holds our most important goals and values and keeps them on course. Four pre-registered studies test it from different angles: a four-wave panel (N = 259) with random-intercept cross-lagged models, 398 informant reports with response surface analysis, goal-by-goal Personal Projects data with multilevel ordinal models, and two new samples using the Value Fulfillment Scale, a survey our lab designed.",
+      "The key decision is separating stable differences between people from change within a person. The same trap hides in engagement metrics: heavy users may be happier for reasons that have nothing to do with the feature.",
+      "My training is in personality psychology at Minnesota: psychometrics, CFA and IRT (including a Chinese validation of the Value Fulfillment Scale), longitudinal and multilevel models, and multi-informant methods, with a first-author paper in press on the general factor of psychopathology."
+    ],
+    "facts": [
+      [
+        "Data",
+        "N = 259, 398 informants, N = 577"
+      ],
+      [
+        "Methods",
+        "RI-CLPM, RSA, multilevel models"
+      ],
+      [
+        "Status",
+        "Pre-registered, defense expected fall 2027"
+      ],
+      [
+        "Theory",
+        "Cybernetic Identity Theory"
+      ]
+    ],
+    "resources": [
+      {
+        "href": "https://osf.io/u49q3",
+        "label": "Pre-registration: identity"
+      },
+      {
+        "href": "https://osf.io/adn5s",
+        "label": "Pre-registration: goals"
+      },
+      {
+        "href": "https://osf.io/6hwzk/",
+        "label": "Pre-registration: values"
+      }
+    ],
+    "cover": "media/dissertation.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
+  }
+]
