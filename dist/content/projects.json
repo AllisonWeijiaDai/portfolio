@@ -194,18 +194,24 @@
     "year": "University of Minnesota",
     "summary": "A pre-registered, multi-method dissertation on identity, goals and well-being over time.",
     "description": [
-      "I developed Cybernetic Identity Theory, which treats identity as the part of personality that holds our most important goals and values and keeps them on course. Four pre-registered studies test it from different angles: a four-wave panel (N = 259) with random-intercept cross-lagged models, 398 informant reports with response surface analysis, goal-by-goal Personal Projects data with multilevel ordinal models, and two new samples using the Value Fulfillment Scale, a survey our lab designed.",
-      "The key decision is separating stable differences between people from change within a person. The same trap hides in engagement metrics: heavy users may be happier for reasons that have nothing to do with the feature.",
-      "My training is in personality psychology at Minnesota: psychometrics, CFA and IRT (including a Chinese validation of the Value Fulfillment Scale), longitudinal and multilevel models, and multi-informant methods, with a first-author paper in press on the general factor of psychopathology."
+      "My dissertation asks why some people’s goals and values work together while others’ pull them apart, and what that does to how they feel over time. I developed Cybernetic Identity Theory, which places identity inside the Cybernetic Big Five Theory of personality: identity holds a person’s most important goals and values and keeps them on course. Four pre-registered studies test it with different data and different methods."
     ],
     "facts": [
       [
-        "Data",
-        "N = 259, 398 informants, N = 577"
+        "Longitudinal sample",
+        "N = 259, four waves, 398 informants"
+      ],
+      [
+        "Study 3 samples",
+        "577 students, community adults"
       ],
       [
         "Methods",
-        "RI-CLPM, RSA, multilevel models"
+        "RI-CLPM, response surface analysis, ordinal multilevel models, SEM"
+      ],
+      [
+        "Measures",
+        "EPSI, U-MICS, Personal Projects, Value Fulfillment Scale, PID-5"
       ],
       [
         "Status",
@@ -219,21 +225,91 @@
     "resources": [
       {
         "href": "https://osf.io/u49q3",
-        "label": "Pre-registration: identity"
+        "label": "Pre-registration: Studies 1A and 1B"
       },
       {
         "href": "https://osf.io/adn5s",
-        "label": "Pre-registration: goals"
+        "label": "Pre-registration: Study 2"
       },
       {
         "href": "https://osf.io/6hwzk/",
-        "label": "Pre-registration: values"
+        "label": "Pre-registration: Study 3"
       }
     ],
     "cover": "media/dissertation.webp",
     "width": 1620,
     "height": 971,
     "carouselFit": "cover",
-    "monochrome": false
+    "monochrome": false,
+    "sections": [
+      {
+        "heading": "The theory in one idea",
+        "paragraphs": [
+          "The theory’s central construct is functional coherence, and it has two parts. Structural integration asks whether a person’s goals and values support each other or get in each other’s way. Regulatory effectiveness asks whether the person is actually making progress toward them. Someone can have well-organized goals and still be stuck, or be making progress in one area while an unresolved conflict keeps sending error signals in another.",
+          "It connects to Cybernetic Value Fulfillment Theory (DeYoung and Tiberius, 2023), which defines well-being as fulfilling values that fit together. Because identity-level goals sit at the top of the goal hierarchy, the theory predicts they matter most."
+        ]
+      },
+      {
+        "heading": "Study 1A: does a clearer identity lead to well-being, or the other way round?",
+        "paragraphs": [
+          "The data come from 259 first-year students at a Midwestern university who came to the lab four times, about six months apart, over roughly a year and a half (259, 196, 191 and 150 people at each wave). Identity coherence is measured with the Erikson Psychosocial Stage Inventory and identity processes (commitment, in-depth exploration, reconsideration) with the U-MICS. Well-being covers both feeling good and functioning well: positive and negative affect, life satisfaction, meaning, purpose and flourishing.",
+          "Random-intercept cross-lagged panel models separate each person’s stable level from their wave-to-wave changes, so the question becomes: when someone’s identity becomes clearer than usual, does their well-being rise at the next wave, and does it work in reverse? Before that, I test whether the measures mean the same thing at every wave, model a wording factor so that positively and negatively worded items don’t look like two constructs, and handle dropout with full information maximum likelihood, checked against multiple imputation.",
+          "I predict that clearer identity and stronger commitment lead to higher well-being and the reverse, and that reconsidering commitments leads to lower well-being. Exploration is treated as exploratory, because the existing measures can’t tell healthy curiosity from rumination."
+        ]
+      },
+      {
+        "heading": "Study 1B: can the people who know you see your identity too?",
+        "paragraphs": [
+          "Each student nominated up to three people who knew them well, giving 398 informants, mostly friends and family; 90.5% said they knew the student quite or extremely well. Study 1B asks whether how others see a person’s identity predicts their well-being beyond how they see themselves.",
+          "It also tests a sharper question with polynomial regression and response surface analysis: is well-being highest when self and others agree exactly, or when people see themselves as slightly more coherent than others do? I predict a modest self-enhancement margin is best and that large gaps in either direction are costly. Informants changed from wave to wave and the matched sample shrinks from 196 to 133, so I average informants within each wave and treat the longitudinal cross-informant models as exploratory."
+        ]
+      },
+      {
+        "heading": "Study 2: do goals that support each other get done?",
+        "paragraphs": [
+          "At each wave the same students listed ten personal projects they were working on, rated each on 17 dimensions, and rated how much each project helps or hurts every other one (Little’s Personal Projects Analysis). From that matrix I compute conflict and integration for each goal and for each person’s goal system.",
+          "Ordinal multilevel models, with goals nested within people across three wave-to-wave transitions, test whether goals embedded in more supportive configurations are more likely to be completed or advanced and less likely to be abandoned, using both goal status and a seven-step goal stage. Two single-item moderators test the theory’s claim that not all goals are equal: how much a project is a “trademark” of the person, and how well it fits their values. The study also tests whether goal coherence tracks well-being and maladaptive personality traits (PID-5) over time, and whether weighting by identity centrality predicts better than an unweighted index."
+        ]
+      },
+      {
+        "heading": "Study 3: do people whose values fit together feel better?",
+        "paragraphs": [
+          "Study 3 moves from goals to values in two new samples: 577 university students and community adults aged 20 to 50 from the Twin Cities. Participants list and rank 6 to 12 personal values, complete the Value Fulfillment Scale, a preliminary 28-item measure being developed in our lab from DeYoung and Tiberius’s theory, and rate how each value helps or hurts the others.",
+          "It tests whether value integration and progress go with higher well-being, fewer maladaptive traits, clearer self-concept and more self-insight, and whether the scale and the matrix, two different ways of measuring coherence, agree. These data are cross-sectional, so the plan says plainly that they can’t show direction."
+        ]
+      },
+      {
+        "heading": "Why it matters for product research",
+        "paragraphs": [
+          "The key decision across the studies is separating stable differences between people from change within a person. The same trap hides in engagement metrics: heavy users may be happier for reasons that have nothing to do with the feature. Studies 1B and 2 carry over too. Self-report and what others observe can disagree in informative ways, and not every goal a user sets deserves equal weight."
+        ]
+      },
+      {
+        "heading": "Training",
+        "paragraphs": [
+          "My training is in personality psychology at Minnesota: psychometrics, CFA and IRT (including a Chinese validation of the Value Fulfillment Scale), longitudinal and multilevel models, and multi-informant methods, with a first-author paper in press on the general factor of psychopathology."
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "src": "media/dissertation-design.webp",
+        "label": "Four pre-registered studies and the longitudinal sample",
+        "width": 1620,
+        "height": 971
+      },
+      {
+        "src": "media/dissertation-margin.webp",
+        "label": "Study 1B: the optimal margin hypothesis",
+        "width": 1620,
+        "height": 971
+      },
+      {
+        "src": "media/dissertation-matrix.webp",
+        "label": "Study 2: a Personal Projects cross-impact matrix (illustrative)",
+        "width": 1620,
+        "height": 971
+      }
+    ]
   }
 ]
