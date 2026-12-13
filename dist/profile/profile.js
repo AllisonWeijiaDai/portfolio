@@ -30,7 +30,17 @@ function fit() {
     group.style.setProperty('--about-scale', scale.toFixed(4));
     scale = Math.min(1.2, scale * available / (group.scrollHeight * scale));
   }
-  group.style.setProperty('--about-scale', Math.min(scale, available / group.scrollHeight).toFixed(4));
+  scale = Math.min(scale, available / group.scrollHeight);
+  group.style.setProperty('--about-scale', scale.toFixed(4));
+  // Check the rendered result against the credits line and tighten if needed.
+  const limit = credits ? credits.getBoundingClientRect().top - 24 : stage.getBoundingClientRect().bottom - 24;
+  for (let pass = 0; pass < 6; pass++) {
+    const bottom = Math.max(...[...group.querySelectorAll('.profile-row')].map(row => row.getBoundingClientRect().bottom - (row.classList.contains('is-in') ? 0 : 24 * scale)));
+    if (bottom <= limit) break;
+    const top = group.getBoundingClientRect().top;
+    scale *= Math.max(.8, (limit - top) / (bottom - top));
+    group.style.setProperty('--about-scale', scale.toFixed(4));
+  }
 }
 // Group rows into visual lines, top to bottom, so each line appears together.
 function measureLines() {
