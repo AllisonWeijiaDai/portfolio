@@ -403,11 +403,11 @@
     "id": "p-factor",
     "group": "academic",
     "title": "Is there one general factor behind mental illness, or just rater bias?",
-    "category": "Psychometrics, master’s thesis",
+    "category": "Psychometrics",
     "year": "University of Minnesota",
     "summary": "“In Search of the P-Factor: An Investigation Using Multi-Informant Data and Higher-Order Factor Modeling across Measures of Two Personality Disorder Systems.”",
     "description": [
-      "People diagnosed with one disorder are more likely to be diagnosed with others, and many researchers explain this with a general factor of psychopathology, the p-factor. Others argue it is a statistical artifact: if the same person rates every symptom, their own biases make everything look correlated. My master’s thesis tested whether the p-factor survives once those rater biases are separated out."
+      "People diagnosed with one disorder are more likely to be diagnosed with others, and many researchers explain this with a general factor of psychopathology, the p-factor. Others argue it is a statistical artifact: if the same person rates every symptom, their own biases make everything look correlated. This project tested whether the p-factor survives once those rater biases are separated out."
     ],
     "sections": [
       {
@@ -465,8 +465,8 @@
     ],
     "facts": [
       [
-        "Project",
-        "Master’s thesis"
+        "Role",
+        "Lead researcher"
       ],
       [
         "Samples",
