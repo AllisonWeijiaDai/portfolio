@@ -406,17 +406,36 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
       pointer.inside = false;
     };
 
+    // Site change: the wheel steps one card per gesture instead of adding
+    // momentum. A small trackpad swipe or one mouse notch is enough, and a big
+    // swipe (with its trailing momentum events) still moves only one card.
+    // The gesture ends after a short quiet gap, or when the deltas jump back
+    // up after decaying, which is a new swipe starting.
+    let wheelSum = 0, wheelLocked = false, wheelQuiet = 0, wheelLast = 0, wheelAt = 0, wheelIndex = -1;
     const onWheel = (e) => {
       invalidate();
       if (!interactive) return;
       e.preventDefault();
       // Trackpads send horizontal deltas too; take whichever dominates.
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      // Fresh input hands the ring back to its own momentum.
-      stopPick();
+      const size = Math.abs(d) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1);
+      const now = performance.now();
+      clearTimeout(wheelQuiet);
+      wheelQuiet = setTimeout(() => { wheelLocked = false; wheelSum = 0; wheelLast = 0; }, 240);
+      if (wheelLocked && now - wheelAt > 320 && size > wheelLast * 1.8 && size > 6) wheelLocked = false;
+      wheelLast = size;
+      if (wheelLocked) return;
+      wheelSum += Math.sign(d) * size;
+      if (Math.abs(wheelSum) < 12) return;
+      const count = Math.round(params.count);
+      const from = picking && wheelIndex >= 0 ? wheelIndex : Math.max(0, announced);
+      wheelIndex = (((from + Math.sign(wheelSum)) % count) + count) % count;
+      wheelSum = 0;
+      wheelLocked = true;
+      wheelAt = now;
       settling = false;
-      spinVel += d * params.scrollSpeed;
-      spinVel = Math.max(-params.maxSpeed, Math.min(params.maxSpeed, spinVel));
+      spinVel = 0;
+      select(wheelIndex);
     };
 
     const onPointerDown = (e) => {
