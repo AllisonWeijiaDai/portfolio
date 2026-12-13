@@ -70,3 +70,6 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .intro-word-inner { display: inline-block; transform: translateY(115%); will-change: transform; }
 .intro-statements.is-static .intro-block { visibility: visible; }
 .intro-statements.is-static .intro-word-inner { transform: none; }
+.intro-glyph { display: inline-block; text-align: center; position: relative; white-space: pre; transition: color 140ms linear; }
+.intro-glyph.is-noisy { color: var(--glyph-accent); }
+.intro-glyph.is-framed::after { content: ''; position: absolute; inset: 10% 0 8%; border: 1px solid currentColor; opacity: .32; pointer-events: none; }

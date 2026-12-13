@@ -40,6 +40,7 @@ function splitWords(paragraph) {
 
 export function createStatements(section) {
   const blocks = [...section.querySelectorAll('.intro-block')].map(paragraph => ({ paragraph, words: splitWords(paragraph) }));
+  createAskScramble(section.querySelector('.intro-ask'));
   let last = '';
   return {
     render(progress, reduced) {
@@ -64,4 +65,79 @@ export function createStatements(section) {
       });
     },
   };
+}
+
+// "What should we learn about your users?" scrambles under the cursor, like the
+// greeting on the opening screen. Each letter keeps its measured width, so the
+// swapped characters never move the line.
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>-_/[{}]=+*^?#|';
+const ACCENTS = ['#2340d8', '#c4470f', '#1f9e8a', '#b08a1e'];
+export function createAskScramble(block) {
+  if (!block || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const glyphs = [];
+  block.querySelectorAll('.intro-word-inner').forEach(word => {
+    const text = word.textContent;
+    word.textContent = '';
+    for (const char of text) {
+      const span = document.createElement('span');
+      span.className = 'intro-glyph';
+      span.textContent = char;
+      word.append(span);
+      glyphs.push({ span, char, until: 0, next: 0 });
+    }
+  });
+  const context = document.createElement('canvas').getContext('2d');
+  // Only characters no wider than the original are used, as in the greeting.
+  const measure = () => {
+    const style = getComputedStyle(block.querySelector('strong') || block);
+    context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+    glyphs.forEach(glyph => {
+      glyph.span.style.width = '';
+      glyph.span.textContent = glyph.char;
+      const width = glyph.span.getBoundingClientRect().width;
+      glyph.span.style.width = width + 'px';
+      glyph.alternatives = [...ALPHABET].filter(c => c !== glyph.char && context.measureText(c).width <= width + 1).join('') || '|';
+    });
+  };
+  document.fonts.ready.then(measure);
+  addEventListener('resize', measure, { passive: true });
+  let frame = 0;
+  const tick = now => {
+    let running = false;
+    for (const glyph of glyphs) {
+      if (!glyph.until) continue;
+      if (now >= glyph.until) {
+        glyph.until = 0; glyph.span.textContent = glyph.char;
+        glyph.span.classList.remove('is-noisy', 'is-framed');
+        continue;
+      }
+      running = true;
+    }
+    frame = running ? requestAnimationFrame(tick) : 0;
+  };
+  addEventListener('pointermove', event => {
+    if (event.pointerType === 'touch' || getComputedStyle(block).visibility === 'hidden') return;
+    const now = performance.now();
+    const size = parseFloat(getComputedStyle(block).fontSize);
+    const radius = Math.max(50, size * 2.4);
+    let touched = false;
+    for (const glyph of glyphs) {
+      if (/\s/.test(glyph.char)) continue;
+      const box = glyph.span.getBoundingClientRect();
+      const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
+      const closeness = 1 - distance / radius;
+      if (closeness <= 0) continue;
+      touched = true;
+      if (!glyph.until || now >= glyph.next) {
+        const pool = glyph.alternatives || ALPHABET;
+        glyph.span.textContent = pool[Math.floor(Math.random() * pool.length)];
+        glyph.span.style.setProperty('--glyph-accent', ACCENTS[Math.floor(Math.random() * ACCENTS.length)]);
+        glyph.span.classList.toggle('is-framed', Math.random() < .42);
+        glyph.next = now + 95;
+      }
+      glyph.span.classList.add('is-noisy');
+      glyph.until = now + 320 + Math.random() * 290 + closeness * 80;
+    }
+    if (touched && !frame) frame = requestAnimationFrame(tick);
+  }, { passive: true });
 }
