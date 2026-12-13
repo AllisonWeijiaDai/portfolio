@@ -38,7 +38,7 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .profile-static.profile-pinned { height: 260svh; }
 .profile-static.profile-pinned .profile-stage { position: sticky; top: 0; height: 100svh; min-height: 0; overflow: clip; }
 .profile-static :is(.profile-opening, .profile-dots) { display: none; }
-.profile-static .profile-columns { position: static; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) minmax(0, 2.4fr); gap: 48px clamp(20px, 4vw, 72px); }
+.profile-static .profile-columns { position: static; display: grid; grid-template-columns: minmax(0, 6.5fr) minmax(0, 5.5fr) minmax(0, 2.2fr); gap: 48px clamp(20px, 4vw, 72px); }
 .profile-static.profile-pinned .profile-columns { transform: scale(var(--about-scale, 1)); transform-origin: 0 0; width: calc(100% / var(--about-scale, 1)); }
 .profile-static .profile-column { grid-column: auto !important; transform: none !important; display: block; }
 .profile-static .profile-details { display: block; }
