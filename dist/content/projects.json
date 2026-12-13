@@ -597,10 +597,10 @@
   {
     "id": "macrominimal",
     "group": "build",
-    "title": "What if logging lunch took less time than eating it?",
+    "title": "Want to get jacked? Let’s do the math first.",
     "category": "AI prototype",
     "year": "Personal project",
-    "summary": "MacroMinimal: a minimalist calorie and macro tracker with label scanning, voice logging and an AI coach.",
+    "summary": "MacroMinimal: a calorie and macro tracker that works out your energy needs, then helps you plan a cut or a bulk with an AI coach.",
     "description": [
       "Food logging is tedious, and tedious habits get dropped. MacroMinimal is a calorie and macro tracker built around one question: how much of the typing can AI take over while the person stays in control of what gets logged?"
     ],
@@ -618,9 +618,22 @@
         ]
       },
       {
+        "heading": "Start from your own numbers",
+        "paragraphs": [
+          "Before any target, the app calculates TDEE (total daily energy expenditure) from height, weight, age, sex and activity level using the Mifflin-St Jeor equation, and shows the formula so the number isn’t a black box. A goal calculator then turns a goal weight and a target date into a daily calorie target."
+        ]
+      },
+      {
+        "heading": "A coach that talks it through",
+        "paragraphs": [
+          "The AI coach sees the same data the person does: targets, recent intake, weight trend and current phase (cut, bulk, maintenance or deload). It talks through diet and training goals, asks a clarifying question when a plan depends on something it doesn’t know, such as equipment or available days, and saves plans worth keeping to a Plans tab.",
+          "Because a diet coach can push people the wrong way, I wrote guardrails into it: it won’t suggest very low intake or rapid weight loss, and if someone’s logs or messages suggest restriction or bingeing, it stops tightening targets and gently suggests talking to a doctor or dietitian."
+        ]
+      },
+      {
         "heading": "Seeing the pattern",
         "paragraphs": [
-          "The dashboard shows calories and macros against targets set with a goal calculator, and tapping a macro shows which foods contributed most to it. Weight is tracked as a trend, and an AI coach answers questions using the person’s own logs as context."
+          "The dashboard shows calories and macros against those targets, and tapping a macro shows which foods contributed most to it. Weight is tracked as a trend rather than a single daily number."
         ]
       },
       {
@@ -642,7 +655,7 @@
       ],
       [
         "Features",
-        "Label scan, voice logging, recipes, AI coach"
+        "TDEE and goal calculator, AI coach, label scan, voice logging"
       ],
       [
         "Status",
