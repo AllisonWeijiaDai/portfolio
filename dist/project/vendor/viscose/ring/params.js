@@ -70,29 +70,29 @@ export function defaultParams(count) {
     // The counter is the gate: the entry launches on the frame it reads 100.
     // holdAfter is a beat held after that and wants to stay near zero.
     holdAfter: 0,
-    loaderChase: 0.18,
+    loaderChase: 0.35,
     loaderBottom: 1, // vh
-    loaderOut: 0.2, // seconds to fade once the hold lets go
+    loaderOut: 0.15, // seconds to fade once the hold lets go
 
     // -- entry timing ----------------------------------------------------
-    // Shortened by about 60% from the template's values for a quicker intro.
-    stagger: 0.125,
-    launchTime: 0.75,
+    // Shortened by about 40% from the template's values for a quicker intro.
+    stagger: 0.2,
+    launchTime: 1.2,
     spreadEase: "power2.out",
-    spreadTime: 1.4,
+    spreadTime: 2.2,
     // Where the ring goes once formed. stageAt is a fraction of the spread, so
     // 0.5 starts the move midway through the ring drawing.
     stageAt: 0.7,
     spinTurns: 1,
-    spinTime: 1.0,
+    spinTime: 1.6,
     spinEase: "power2.inOut",
     spinDelay: 0,
     posX: -2, // fraction of half the viewport width
     posY: 0,
     endScale: 4.46,
-    moveTime: 0.85,
+    moveTime: 1.35,
     moveEase: "power2.inOut",
-    moveDelay: 0.06,
+    moveDelay: 0.1,
 
     // -- scroll / drag / click, live once the entry finishes --------------
     scrollSpeed: 0.0022, // rad/s of angular velocity per px of wheel delta
@@ -113,12 +113,12 @@ export function defaultParams(count) {
     textTracking: 0, // em
     textColor: "#0a0a0a",
     textAt: 0.42, // fraction of the spread
-    textTime: 0.4,
+    textTime: 0.6,
     textStagger: 0.015,
     textEase: "power4.out",
     textOut: true,
     textOutAt: -0.5, // seconds relative to the ring landing; negative = early
-    textOutTime: 0.3,
+    textOutTime: 0.45,
     textOutEase: "power2.in",
 
     // -- the meta either side of the ring --------------------------------

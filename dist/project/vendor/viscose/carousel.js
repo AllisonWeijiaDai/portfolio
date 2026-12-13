@@ -1034,7 +1034,7 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
       if (loaderEl) gsap.set(loaderEl, { opacity: launchReady ? 0 : 1 });
 
       const tl = gsap.timeline({
-        delay: 0.1,
+        delay: 0, // template: 0.25 s
         onComplete: () => {
           interactive = true;
           onIntro?.(false);
@@ -1044,7 +1044,7 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
       tl.fromTo(
         state,
         { progress: 0, launch: 0, spread: 0, spin: 0, shift: 0 },
-        { progress: 1, duration: 0.6, ease: "power2.out" }, // template: 1.2 s
+        { progress: 1, duration: 0.4, ease: "power2.out" }, // template: 1.2 s
       );
 
       // Formed and sitting at centre. It stays there until the counter lands,
