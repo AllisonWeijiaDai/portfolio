@@ -37,23 +37,24 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .profile-credits a{text-decoration:underline;text-underline-offset:2px}
 .profile-credits a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 
-/* Small desktop panes (a narrow browser window or a side panel): the template's
-   pinned About layout runs out of room, so the statements, columns and credits
-   stack in normal flow instead of overlapping. */
+/* Small desktop panes (a narrow browser window or a side panel): the pinned
+   desktop About layout runs out of room, so it uses the template's phone
+   layout instead: columns first, then the statements revealed one at a time
+   as you scroll. profile.js switches its timing with compactProfile. */
 @media (max-width:1049px), (max-height:720px) {
-  html[data-device="desktop"] .profile-scene, html[data-device="desktop"] .profile-enhanced { height: auto; }
-  html[data-device="desktop"] .profile-stage { position: relative; height: auto; min-height: 100svh; padding-top: 48px; padding-bottom: 32px; }
-  html[data-device="desktop"] .profile-opening, html[data-device="desktop"] .profile-dots { display: none; }
-  html[data-device="desktop"] .profile-heading::before, html[data-device="desktop"] .profile-enhanced .profile-heading::before { opacity: 1; }
-  html[data-device="desktop"] .profile-column { transform: none !important; }
-  html[data-device="desktop"] .profile-enhanced :is(.profile-heading-label, .profile-details) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
-  html[data-device="desktop"] .profile-enhanced .profile-statement .profile-word { transform: none !important; }
-  html[data-device="desktop"] :is(.profile-columns, .profile-statements) { position: relative; inset: auto; }
-  html[data-device="desktop"] .profile-statements { order: -1; display: grid; grid-template-columns: minmax(0, 1fr); height: auto; row-gap: 32px; margin: 0 0 56px; max-width: 46ch; }
-  html[data-device="desktop"] .profile-statement { position: static; grid-area: auto; grid-column: auto !important; visibility: visible !important; transform: none !important; font-size: clamp(20px, 3vw, 26px); }
-  html[data-device="desktop"] .profile-columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 40px 32px; }
+  html[data-device="desktop"] .profile-scene { height: auto; }
+  html[data-device="desktop"] .profile-stage { position: relative; height: auto; min-height: 100svh; padding: 0 max(24px, 5vw) 28px; overflow: clip; }
+  html[data-device="desktop"] .profile-opening { display: block; height: 42svh; min-height: 210px; }
+  html[data-device="desktop"] .profile-columns { position: relative; inset: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 40px 32px; max-width: 900px; width: 100%; margin: 0 auto; }
   html[data-device="desktop"] .profile-column { grid-column: auto !important; }
-  html[data-device="desktop"] .profile-credits { position: static; margin-top: 48px; }
+  html[data-device="desktop"] .profile-enhanced .profile-heading::before { opacity: var(--profile-heading-opacity, 0); }
+  html[data-device="desktop"] .profile-statements { position: relative; inset: auto; flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; gap: 0; height: 300svh; padding: 0; max-width: 640px; width: 100%; margin: 80px auto 70px; }
+  html[data-device="desktop"] .profile-statement { grid-area: 1 / 1 !important; position: sticky; top: 14svh; align-self: start; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.22; letter-spacing: -.04em; }
+  html[data-device="desktop"] .profile-credits { position: static; margin: 0 auto; max-width: 900px; }
+}
+@media (max-width:1049px) and (prefers-reduced-motion:reduce), (max-height:720px) and (prefers-reduced-motion:reduce) {
+  html[data-device="desktop"] .profile-statements { height: auto; display: grid; row-gap: 32px; }
+  html[data-device="desktop"] .profile-statement { position: static; grid-area: auto !important; }
 }
 @media (max-width:700px) and (max-aspect-ratio:3/4) {
   .profile-credits { position: static; margin-top: 40px; }

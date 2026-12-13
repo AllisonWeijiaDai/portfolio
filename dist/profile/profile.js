@@ -1,4 +1,4 @@
-import { phone as compact } from '../assets/device-mode.js';
+import { compactProfile as compact } from '../assets/device-mode.js';
 import { getLanguage, onLanguageChange } from '../assets/language.js';
 import { chineseStatements } from './copy.js';
 import { pageScroll as scroll } from '../assets/page-scroll.js';
