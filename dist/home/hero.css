@@ -37,24 +37,17 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .profile-credits a{text-decoration:underline;text-underline-offset:2px}
 .profile-credits a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
 
-/* Small desktop panes (a narrow browser window or a side panel): the pinned
-   desktop About layout runs out of room, so it uses the template's phone
-   layout instead: columns first, then the statements revealed one at a time
-   as you scroll. profile.js switches its timing with compactProfile. */
-@media (max-width:1049px), (max-height:720px) {
-  html[data-device="desktop"] .profile-scene { height: auto; }
-  html[data-device="desktop"] .profile-stage { position: relative; height: auto; min-height: 100svh; padding: 0 max(24px, 5vw) 28px; overflow: clip; }
-  html[data-device="desktop"] .profile-opening { display: block; height: 42svh; min-height: 210px; }
-  html[data-device="desktop"] .profile-columns { position: relative; inset: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 40px 32px; max-width: 900px; width: 100%; margin: 0 auto; }
-  html[data-device="desktop"] .profile-column { grid-column: auto !important; }
-  html[data-device="desktop"] .profile-enhanced .profile-heading::before { opacity: var(--profile-heading-opacity, 0); }
-  html[data-device="desktop"] .profile-statements { position: relative; inset: auto; flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr; gap: 0; height: 300svh; padding: 0; max-width: 640px; width: 100%; margin: 80px auto 70px; }
-  html[data-device="desktop"] .profile-statement { grid-area: 1 / 1 !important; position: sticky; top: 14svh; align-self: start; font-size: clamp(24px, 3.6vw, 36px); line-height: 1.22; letter-spacing: -.04em; }
-  html[data-device="desktop"] .profile-credits { position: static; margin: 0 auto; max-width: 900px; }
+/* Small windows keep the pinned About layout; the portrait shrinks so the
+   columns stay low and the statements above them have room (profile.js fits the type). */
+@media (max-width:1049px), (max-height:760px) {
+  html[data-device="desktop"] .profile-photo { width: 56px; height: 70px; margin-bottom: 12px; }
+  html[data-device="desktop"] .profile-columns { bottom: 52px; }
+  html[data-device="desktop"] .profile-credits { bottom: 10px; font-size: 11px; }
 }
-@media (max-width:1049px) and (prefers-reduced-motion:reduce), (max-height:720px) and (prefers-reduced-motion:reduce) {
-  html[data-device="desktop"] .profile-statements { height: auto; display: grid; row-gap: 32px; }
-  html[data-device="desktop"] .profile-statement { position: static; grid-area: auto !important; }
+/* In narrow windows the three statements share one full-width slot, so each
+   still reveals in turn but has the whole width to wrap in. */
+@media (max-width:1049px) {
+  html[data-device="desktop"] .profile-statement { grid-area: 1 / 1 / 2 / -1 !important; font-size: clamp(20px, 3.4vw, 34px); }
 }
 @media (max-width:700px) and (max-aspect-ratio:3/4) {
   .profile-credits { position: static; margin-top: 40px; }

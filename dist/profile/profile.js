@@ -1,4 +1,4 @@
-import { compactProfile as compact } from '../assets/device-mode.js';
+import { phone as compact } from '../assets/device-mode.js';
 import { getLanguage, onLanguageChange } from '../assets/language.js';
 import { chineseStatements } from './copy.js';
 import { pageScroll as scroll } from '../assets/page-scroll.js';
@@ -70,7 +70,21 @@ function translateStatements(language) {
 }
 translateStatements(getLanguage());
 
+// Keep the original pinned layout in small windows: shrink the statement type
+// until the tallest statement ends above the three columns.
+function fitStatements() {
+  statements.forEach(({ paragraph }) => paragraph.style.removeProperty('font-size'));
+  if (compact.matches || reduced.matches || !statements.length) return;
+  const available = columnGroup.offsetTop - reading.offsetTop - 28;
+  let size = parseFloat(getComputedStyle(statements[0].paragraph).fontSize);
+  const tallest = () => Math.max(...statements.map(({ paragraph }) => paragraph.offsetHeight));
+  while (tallest() > available && size > 13) {
+    size -= 1;
+    statements.forEach(({ paragraph }) => { paragraph.style.fontSize = size + 'px'; });
+  }
+}
 function measure() {
+  fitStatements();
   lastRenderKey = undefined;
   const rect = scene.getBoundingClientRect();
   const stageRect = stage.getBoundingClientRect();
