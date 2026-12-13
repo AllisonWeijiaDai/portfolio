@@ -36,3 +36,25 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .profile-credits{position:absolute;left:var(--profile-margin,5vw);right:var(--profile-margin,5vw);bottom:14px;margin:0;font-size:12px;line-height:1.5;color:var(--profile-muted,#8a8a86)}
 .profile-credits a{text-decoration:underline;text-underline-offset:2px}
 .profile-credits a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+
+/* Small desktop panes (a narrow browser window or a side panel): the template's
+   pinned About layout runs out of room, so the statements, columns and credits
+   stack in normal flow instead of overlapping. */
+@media (max-width:1049px), (max-height:720px) {
+  html[data-device="desktop"] .profile-scene, html[data-device="desktop"] .profile-enhanced { height: auto; }
+  html[data-device="desktop"] .profile-stage { position: relative; height: auto; min-height: 100svh; padding-top: 48px; padding-bottom: 32px; }
+  html[data-device="desktop"] .profile-opening, html[data-device="desktop"] .profile-dots { display: none; }
+  html[data-device="desktop"] .profile-heading::before, html[data-device="desktop"] .profile-enhanced .profile-heading::before { opacity: 1; }
+  html[data-device="desktop"] .profile-column { transform: none !important; }
+  html[data-device="desktop"] .profile-enhanced :is(.profile-heading-label, .profile-details) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+  html[data-device="desktop"] .profile-enhanced .profile-statement .profile-word { transform: none !important; }
+  html[data-device="desktop"] :is(.profile-columns, .profile-statements) { position: relative; inset: auto; }
+  html[data-device="desktop"] .profile-statements { order: -1; display: grid; grid-template-columns: minmax(0, 1fr); height: auto; row-gap: 32px; margin: 0 0 56px; max-width: 46ch; }
+  html[data-device="desktop"] .profile-statement { position: static; grid-area: auto; grid-column: auto !important; visibility: visible !important; transform: none !important; font-size: clamp(20px, 3vw, 26px); }
+  html[data-device="desktop"] .profile-columns { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 40px 32px; }
+  html[data-device="desktop"] .profile-column { grid-column: auto !important; }
+  html[data-device="desktop"] .profile-credits { position: static; margin-top: 48px; }
+}
+@media (max-width:700px) and (max-aspect-ratio:3/4) {
+  .profile-credits { position: static; margin-top: 40px; }
+}
