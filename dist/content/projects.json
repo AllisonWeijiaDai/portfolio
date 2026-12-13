@@ -398,5 +398,102 @@
     "height": 971,
     "carouselFit": "cover",
     "monochrome": false
+  },
+  {
+    "id": "p-factor",
+    "group": "academic",
+    "title": "Is there one general factor behind mental illness, or just rater bias?",
+    "category": "Psychometrics, master’s thesis",
+    "year": "University of Minnesota",
+    "summary": "“In Search of the P-Factor: An Investigation Using Multi-Informant Data and Higher-Order Factor Modeling across Measures of Two Personality Disorder Systems.”",
+    "description": [
+      "People diagnosed with one disorder are more likely to be diagnosed with others, and many researchers explain this with a general factor of psychopathology, the p-factor. Others argue it is a statistical artifact: if the same person rates every symptom, their own biases make everything look correlated. My master’s thesis tested whether the p-factor survives once those rater biases are separated out."
+    ],
+    "sections": [
+      {
+        "heading": "Three problems with earlier evidence",
+        "paragraphs": [
+          "First, most p-factor studies cover only internalizing and externalizing and leave out thought disorder and detachment, so they can’t test a factor that is supposed to underlie all psychopathology. Second, they rely on single raters, which can’t separate a trait from the person doing the rating; the same problem made the general factor of personality disappear once multiple informants were used (DeYoung, 2006). Third, they mostly use bifactor models, which simulations show are flexible enough to win on fit even when they are the wrong model."
+        ]
+      },
+      {
+        "heading": "Design",
+        "paragraphs": [
+          "I used two samples, two personality disorder systems and both self and informant ratings. Sample 1: 569 self–informant pairs who completed the Personality Inventory for ICD-11 (negative affectivity, detachment, dissociality, disinhibition, anankastia); informants were mostly spouses or partners, who had known the participant for 41 years on average. Sample 2: 1,455 self–informant pairs who completed the Multi-source Assessment of Personality Pathology, 88 symptoms of DSM-IV personality disorders."
+        ]
+      },
+      {
+        "heading": "Methods",
+        "paragraphs": [
+          "Multitrait-multimethod confirmatory factor models split each rating into trait, rater and residual variance. I compared three: correlated traits with orthogonal rater factors, correlated traits with correlated uniquenesses within each rater, and the same model with a single higher-order p-factor. Then I ran exploratory factor analysis on the latent trait correlations, using parallel analysis and the minimum average partial test to decide how many higher-order factors to keep.",
+          "For the symptom-level MAPP, I first reorganized the 88 items with an exploratory factor analysis of averaged self and informant ratings. Eight dimensions emerged (volatility, rejection insecurity, mistrust, grandiosity and attention seeking, dependence, eccentricity, social withdrawal, irresponsibility), and weighted factor scores for each rater fed the MTMM models."
+        ]
+      },
+      {
+        "heading": "What I found",
+        "paragraphs": [
+          "In both samples the correlated-uniqueness model fit best and clearly beat the single p-factor version, so the structure isn’t one-dimensional at the first level. One level up, two correlated dimensions resembling internalizing and externalizing emerged, correlated at .25 in the ICD-11 sample and .48 in the MAPP sample, and every lower-order dimension loaded significantly on at least one of them.",
+          "Rater bias mattered but didn’t explain everything away. The average latent correlation among traits was .27 in the ICD-11 sample, against .28 within self-ratings and .36 within informant ratings; in the MAPP sample it was .44, against .55 and .60. Single-rater data exaggerate the general factor, but it doesn’t look entirely artifactual."
+        ]
+      },
+      {
+        "heading": "Limits and next steps",
+        "paragraphs": [
+          "The ICD-11 measure has no thought disorder indicators, and each sample had only two raters, so each dimension had only two indicators. MTMM models also can’t separate valid rater-specific insight from error, and the design supports no causal claims. The next step is a broader, HiTOP-aligned measure and more informants."
+        ]
+      },
+      {
+        "heading": "Why it matters for product research",
+        "paragraphs": [
+          "When every rating comes from one source, that source’s habits look like structure. The same thing happens when one user rates every feature of a product: a general “I like this app” factor can pass for insight. Separating the rater from the thing rated is a habit worth keeping in any survey."
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "src": "media/p-factor-picd.webp",
+        "label": "Two correlated higher-order factors in the ICD-11 sample",
+        "width": 1620,
+        "height": 856
+      },
+      {
+        "src": "media/p-factor-mapp.webp",
+        "label": "Higher-order loadings in the MAPP sample",
+        "width": 1620,
+        "height": 856
+      }
+    ],
+    "facts": [
+      [
+        "Project",
+        "Master’s thesis"
+      ],
+      [
+        "Samples",
+        "569 and 1,455 self–informant pairs"
+      ],
+      [
+        "Methods",
+        "MTMM CFA, higher-order models, EFA, parallel analysis"
+      ],
+      [
+        "Measures",
+        "PiCD (ICD-11), MAPP (DSM-IV)"
+      ],
+      [
+        "Result",
+        "Internalizing–externalizing r = .25 and .48"
+      ],
+      [
+        "Takeaway",
+        "p-factor smaller, not artifactual"
+      ]
+    ],
+    "resources": [],
+    "cover": "media/p-factor.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
   }
 ]

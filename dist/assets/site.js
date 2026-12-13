@@ -7,6 +7,6 @@ export function routePath(value = location) {
  return url.pathname.slice(basePath.length);
 }
 // Display order of the case studies.
-export const projectIds = Object.freeze(["coding-system", "goals", "onboarding", "dissertation", "disinhibition"]);
+export const projectIds = Object.freeze(["coding-system", "goals", "onboarding", "dissertation", "disinhibition", "p-factor"]);
 export const normalizeProjectId = id => typeof id !== 'string' ? null : projectIds.includes(id) ? id : null;
 export const isProjectId = id => normalizeProjectId(id) !== null;
