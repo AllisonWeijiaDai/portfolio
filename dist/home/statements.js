@@ -4,10 +4,11 @@ const clamp = value => Math.min(1, Math.max(0, value));
 const range = (value, start, end) => clamp((value - start) / (end - start));
 const ease = value => 1 - (1 - clamp(value)) ** 3;
 
-// Each statement owns a third of the section: rise, hold, then leave upward.
-export const statementWindows = [0, 1, 2].map(index => {
-  const start = index / 3;
-  return { enter: [start + .01, start + .12], exit: [start + .25, start + .32], hold: start + .19 };
+// Each statement owns an equal share of the section: rise, hold, then leave upward.
+const count = Math.max(1, document.querySelectorAll('.intro-statement').length);
+export const statementWindows = Array.from({ length: count }, (_, index) => {
+  const start = index / count, share = 1 / count;
+  return { enter: [start + share * .03, start + share * .36], exit: [start + share * .78, start + share * .96], hold: start + share * .57 };
 });
 
 function splitWords(paragraph) {

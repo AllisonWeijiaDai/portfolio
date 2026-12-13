@@ -24,7 +24,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const zoom = createHomeZoom(home);
 // The brain flight takes the first part of the opening scroll; three statements
 // follow on the white screen before Selected work rises in.
-const FLIGHT = .34, STATEMENTS_END = .96;
+const FLIGHT = .52, STATEMENTS_END = .96;
 const statements = createStatements(document.querySelector('.intro-statements'));
 const statementY = value => Math.round(metrics.arrival * (FLIGHT + value * (STATEMENTS_END - FLIGHT)));
 const clamp = value => Math.min(1, Math.max(0, value));

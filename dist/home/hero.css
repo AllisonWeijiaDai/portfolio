@@ -60,7 +60,7 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 
 /* The statements screen between the brain flight and Selected work. */
 .intro-statements { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; padding: 0 max(7vw, 16px); pointer-events: none; visibility: hidden; color: var(--hero-ink); }
-.intro-statement { grid-area: 1 / 1; margin: 0; max-width: 22em; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.12; letter-spacing: -.035em; font-weight: 400; color: var(--hero-soft); visibility: hidden; text-wrap: pretty; }
+.intro-statement { grid-area: 1 / 1; margin: 0; max-width: 24em; font-size: clamp(26px, 3.6vw, 56px); line-height: 1.12; letter-spacing: -.035em; font-weight: 400; color: var(--hero-soft); visibility: hidden; text-wrap: pretty; }
 .intro-statement strong { font-weight: 600; color: var(--hero-ink); }
 .intro-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
 .intro-word-inner { display: inline-block; transform: translateY(115%); will-change: transform; }
