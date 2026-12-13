@@ -6,7 +6,7 @@ let stylesPrepared = false, entryPending = false, loader;
 function prepareStyles() {
   if (stylesPrepared) return;
   stylesPrepared = true;
-  for (const href of ['/assets/document-preview.css', '/project/project.css']) {
+  for (const href of ['assets/document-preview.css', 'project/project.css'].map(siteURL)) {
     const preload = document.createElement('link');
     preload.rel = 'preload'; preload.as = 'style'; preload.href = href;
     document.head.append(preload);
@@ -36,7 +36,7 @@ function prepareOverview(event) {
   if (url.origin !== location.origin || routePath(url) !== 'project/') return;
   overviewPrepared = true;
   prepareStyles();
-  for (const href of ['/project/app.js', '/project/carousel.js', '/project/vendor/viscose/ring/meta.js']) {
+  for (const href of ['project/app.js', 'project/carousel.js', 'project/vendor/viscose/ring/meta.js'].map(siteURL)) {
     const preload = document.createElement('link');
     preload.rel = 'modulepreload'; preload.href = href;
     document.head.append(preload);
