@@ -31,7 +31,9 @@ jobs:
           node scripts/build-demo.mjs --base="$base" --site-url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/"
           site="$(ls -d output/releases/*/site | head -1)"
           rm -f "$site/edgeone.json"
-          echo "SITE_DIR=$site" >> "$GITHUB_ENV"
+          # The build nests files under the base path (site/portfolio/...). Pages
+          # already serves the repository at that path, so upload the inner folder.
+          echo "SITE_DIR=$site${base%/}" >> "$GITHUB_ENV"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
