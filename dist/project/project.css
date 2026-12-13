@@ -241,3 +241,8 @@ html.work-zoom-open,body:has(.work-zoom[open]) { overflow:hidden; }
   .work-information .work-facts { gap:18px; }
   .work-statement { font-size:29px; }
 }
+
+/* Case study sections inside the description column. */
+.work-description .work-section{margin-top:2.4em}
+.work-description .work-section h2{margin:0 0 .7em;font:inherit;font-weight:600;color:var(--vi-ink)}
+.work-gallery .work-media+.work-media{margin-top:40px}

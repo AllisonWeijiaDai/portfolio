@@ -2,14 +2,12 @@
   {
     "id": "coding-system",
     "group": "product",
-    "title": "Teaching an AI to read a journal like a psychologist",
+    "title": "Can an AI notice what you haven’t noticed about yourself?",
     "category": "AI and UX research",
     "year": "Epico, EpicTopia",
     "summary": "The Narrative-Affective Coding System behind Epico’s AI insights.",
     "description": [
-      "Epico promises people insight from their own journals. Analyzing 5,000 entries from 20 long-term users in SQL, plus about 15 contextual inquiries, showed that only about 10% of entries were reflective: people write to process what happened, and one entry often holds a nourishing moment and a draining one side by side.",
-      "So I built the framework around events, not entries. Each event gets an emotion and a separate energy code, with a flag when the two diverge. A first version let the AI name emotions freely; when I interviewed 7 core users, some said the insights sounded right but told them nothing new. Version 2 uses 16 primary and 51 specific emotions, each quoting its evidence and linked to the event that triggered it.",
-      "I wrote the prompts that turn chain reactions, thinking habits and spillover across weeks of entries into insights, using the person’s own words and never a diagnosis. Retested with the same users, version 2 pointed to connections they hadn’t made themselves. I built it with our UX designer and engineer, who rebuilt the data model around events."
+      "Epico promises people insight from their own journals. Early AI insights sounded plausible but often told people nothing new. I designed the Narrative-Affective Coding System that now sits between a person’s entries and every insight the AI writes: what gets coded, how patterns are detected, and how the AI is allowed to talk about them."
     ],
     "facts": [
       [
@@ -25,6 +23,14 @@
         "SQL, contextual inquiry, interviews"
       ],
       [
+        "System",
+        "5 coded variables, 12 pattern rules"
+      ],
+      [
+        "Taxonomy",
+        "16 primary, 51 specific emotions"
+      ],
+      [
         "Outcome",
         "Event-centric AI insights"
       ]
@@ -34,7 +40,77 @@
     "width": 1620,
     "height": 971,
     "carouselFit": "cover",
-    "monochrome": false
+    "monochrome": false,
+    "sections": [
+      {
+        "heading": "What the research showed",
+        "paragraphs": [
+          "Analyzing 5,000 entries from 20 long-term users in SQL, plus about 15 contextual inquiries, showed that only about 10% of entries were reflective. Most were check-ins, bookmarks or quick notes about what happened. People write to process events, and one entry often holds a nourishing moment and a draining one side by side.",
+          "That set two requirements: the system had to treat a workout check-in differently from a page of reflection, and it had to code events inside an entry rather than give the whole entry one mood."
+        ]
+      },
+      {
+        "heading": "Two stages of coding",
+        "paragraphs": [
+          "Stage 1 sorts every entry into one of five types: log, bookmark, event capture, relational record or reflective. Stage 2 codes only what the type can support. A check-in gets tone and energy if there is a signal; a reflective entry gets the full set of variables. This keeps the AI from reading meaning into a line like “ran 5k”.",
+          "The full set has five variables the AI codes (emotional tone, energy, values and context, the appraisal chain, agency) and three computed from behavior (recording activity, where attention goes across the person’s life areas, and a daily summary that drives the mood curve). A people registry links each person mentioned across entries, with the kind of interaction each time."
+        ]
+      },
+      {
+        "heading": "Emotion and energy are separate",
+        "paragraphs": [
+          "Tone is scored from −2 to +2 with the specific emotions named. Energy is scored on its own scale, and only when the text says something about energy. Feeling happy is not the same as being energized, and a hard run can leave someone tired and restored at once. When the two point in opposite directions, the entry is flagged, which is how the app can say “this was hard, and it still gave you something”.",
+          "Version 1 let the AI name emotions in free text. Version 2 uses a fixed two-level taxonomy: 16 primary emotions and 51 specific ones, each specific emotion always mapping to the same primary, each label quoting the sentence that supports it and linked to the event that caused it. If an emotion can’t be mapped reliably, it isn’t coded."
+        ]
+      },
+      {
+        "heading": "From events to meaning",
+        "paragraphs": [
+          "For reflective entries the AI codes an appraisal chain: the trigger, the feeling, the meaning the person gave it, and what they did next. It also tags thinking patterns from cognitive psychology, eight unhelpful ones such as personalization or all-or-nothing thinking and eight helpful ones such as reframing or self-compassion, and the same entry can hold both. It notes one or two other reasonable readings the person didn’t consider.",
+          "Agency is coded as present or absent. One rule I cared about: self-criticism plus noticing the pattern counts as agency. “I procrastinated again, but I noticed it always happens before I’m evaluated” is a person starting to change, not a person failing."
+        ]
+      },
+      {
+        "heading": "Twelve rules, six kinds of insight",
+        "paragraphs": [
+          "Coded entries feed twelve pattern rules grouped into six questions people actually ask: where my attention goes, what nourishes and drains me, what really triggers me, what I value and where it pulls, what I keep repeating, and who I’m becoming. Repeated patterns come in three kinds: the same trigger leading to the same reaction, the same thinking habit across different situations, and spillover from one area of life into another, such as fewer workouts in the two days after a conflict.",
+          "Each rule has a minimum amount of evidence before it can fire, and deeper patterns only appear in 7, 30 and 90 day reviews rather than after every post. The rules are counts, ratios and thresholds, not statistical models, because one person’s 20 to 100 entries can’t support formal inference. The language carries the uncertainty instead: “this happened 4 of the last 5 times”."
+        ]
+      },
+      {
+        "heading": "How the AI is allowed to talk",
+        "paragraphs": [
+          "I wrote the prompts and the rules they follow. Use the person’s own words, not clinical terms. Frame insights as possibilities, never diagnoses. Show strengths alongside problems. Observe, don’t advise; the only exception is a reflection question. Never say a person drains you; say the conflicts and the moments of being ignored drain you. Phrase blind spots as “you might not have noticed”. And when the data are thin, say nothing rather than invent."
+        ]
+      },
+      {
+        "heading": "Testing it with users",
+        "paragraphs": [
+          "I interviewed 7 core users about version 1. Some said the insights sounded right but told them nothing new. Version 2 answered with specific emotions backed by quoted evidence, each linked to its trigger, and a tap-through from any emotion to the entries behind it.",
+          "Retested with the same users, version 2 pointed to connections they hadn’t made themselves. I built it with our UX designer and engineer, who rebuilt the data model around events. Next on the plan: comparing the AI’s codes with human coding, checking how consistently it codes energy and relationships, and testing whether people understand each insight type."
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "src": "media/coding-system-entry.webp",
+        "label": "Emotion and energy coded separately (illustrative entry)",
+        "width": 1620,
+        "height": 971
+      },
+      {
+        "src": "media/coding-system-chain.webp",
+        "label": "An appraisal chain with a repeated pattern (illustrative)",
+        "width": 1620,
+        "height": 971
+      },
+      {
+        "src": "media/coding-system-cadence.webp",
+        "label": "Which insights appear after each entry, 7, 30 and 90 days",
+        "width": 1620,
+        "height": 971
+      }
+    ]
   },
   {
     "id": "goals",

@@ -19,7 +19,8 @@ export async function loadProjects() {
   .then(validate).catch(error=>{catalog=undefined;throw error;}));
  return rows.map(item=>{
   const cover=siteURL(item.cover);
-  return {...item,cover,name:item.title,overviewCover:cover,overviewMonochrome:item.monochrome,gallery:[cover],
+  const figures=(item.figures||[]).map(figure=>({...figure,src:siteURL(figure.src)}));
+  return {...item,cover,figures,name:item.title,overviewCover:cover,overviewMonochrome:item.monochrome,gallery:[cover,...figures.map(f=>f.src)],
    media:{[cover]:{width:item.width,height:item.height,note:item.title}}};
  });
 }

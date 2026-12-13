@@ -34,7 +34,10 @@ function factColumns(facts) {
 }
 
 function descriptionMarkup(project) {
- return (Array.isArray(project.description)?project.description:[project.description]).map(paragraph=>'<p>'+escape(paragraph)+'</p>').join('');
+ const intro=(Array.isArray(project.description)?project.description:[project.description]).map(paragraph=>'<p>'+escape(paragraph)+'</p>').join('');
+ // Optional case study sections, each with a heading and paragraphs.
+ const sections=(project.sections||[]).map(section=>'<section class="work-section"><h2>'+escape(section.heading)+'</h2>'+section.paragraphs.map(paragraph=>'<p>'+escape(paragraph)+'</p>').join('')+'</section>').join('');
+ return intro+sections;
 }
 
 let resizeObserver;
@@ -166,10 +169,8 @@ export function renderProjectDetail({ project, index = 0, projects = [], preserv
   const root = document.querySelector('#project-details');
   const summary = project.summary;
   const category = project.category;
-  const frames = [project.cover].map(src => ({
-    ...(project.media[src] || {}), src, label: project.media[src]?.note || project.title,
-    monochrome: false,
-  }));
+  const frames = [{ ...(project.media[project.cover] || {}), src: project.cover, label: project.media[project.cover]?.note || project.title, monochrome: false },
+    ...(project.figures || []).map(figure => ({ ...figure, monochrome: false }))];
   const facts = project.facts || [];
   const next = projects.length > 1 ? projects[(index + 1) % projects.length] : null;
   updateMediaMarkup(root, `<div class="work-layout">
