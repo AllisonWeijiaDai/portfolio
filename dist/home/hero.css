@@ -59,11 +59,14 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 @media (prefers-reduced-motion: reduce) { .profile-row { opacity: 1; transform: none; transition: none; } }
 
 /* The statements screen between the brain flight and Selected work. */
-.intro-statements { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; padding: 0 max(7vw, 16px); pointer-events: none; visibility: hidden; color: var(--hero-ink); }
-.intro-statement { grid-area: 1 / 1; margin: 0; max-width: 24em; font-size: clamp(26px, 3.6vw, 56px); line-height: 1.12; letter-spacing: -.035em; font-weight: 400; color: var(--hero-soft); visibility: hidden; text-wrap: pretty; }
-.intro-statement strong { font-weight: 600; color: var(--hero-ink); }
-.intro-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.intro-statements { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; padding: 0 max(7vw, 16px); pointer-events: none; visibility: hidden; color: var(--hero-ink); text-align: center; }
+.intro-statement { width: min(100%, 1180px); display: grid; justify-items: center; }
+.intro-block { margin: 0; visibility: hidden; text-wrap: balance; letter-spacing: -.03em; }
+.intro-block strong { font-weight: 600; color: var(--hero-ink); }
+.intro-lead { max-width: 16em; font-size: clamp(30px, 4.4vw, 68px); line-height: 1.08; }
+.intro-body { max-width: 32em; margin-top: 1.6em; font-size: clamp(18px, 1.9vw, 28px); line-height: 1.35; letter-spacing: -.015em; color: var(--hero-soft); }
+.intro-ask { margin-top: 1.4em; font-size: clamp(20px, 2.2vw, 32px); line-height: 1.25; }
+.intro-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
 .intro-word-inner { display: inline-block; transform: translateY(115%); will-change: transform; }
-.intro-statements.is-static { display: block; align-content: normal; padding-top: 12vh; }
-.intro-statements.is-static .intro-statement { margin-bottom: 1em; font-size: clamp(22px, 3vw, 40px); }
+.intro-statements.is-static .intro-block { visibility: visible; }
 .intro-statements.is-static .intro-word-inner { transform: none; }
