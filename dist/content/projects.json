@@ -531,7 +531,7 @@
   {
     "id": "metallens",
     "group": "build",
-    "title": "Is that a band logo or a pile of twigs?",
+    "title": "Spikes, roots, or a band name?",
     "category": "AI prototype",
     "year": "Personal project",
     "summary": "MetalLens: point a camera at an unreadable band logo or album cover and find out who it is.",
