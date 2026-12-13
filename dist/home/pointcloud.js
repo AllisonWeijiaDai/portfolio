@@ -27,7 +27,7 @@ function resize() {
   width = canvas.clientWidth || innerWidth; height = canvas.clientHeight || innerHeight;
   renderer.setSize(width, height, false);
   const narrow = width < 700;
-  baseZ = narrow ? 6.6 : 5.2; baseX = narrow ? .3 : .4; baseY = narrow ? -.55 : -.1;
+  baseZ = narrow ? 6.6 : 4.1; baseX = narrow ? .3 : .22; baseY = narrow ? -.55 : -.1;
   camera.aspect = width / height; camera.updateProjectionMatrix();
 }
 
