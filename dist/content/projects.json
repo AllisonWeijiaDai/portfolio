@@ -557,12 +557,6 @@
           "Instead of tuning by feel, I built an evaluation harness: a labeled set of test photos ranging from famous album covers to art-only covers, extreme logos and photos with no band at all, scored for accuracy, precision (correct among the answers it gave) and coverage (how often it answered).",
           "Early runs compared three Gemini models. The newest Pro model read 5 of 6 hard logos with no wrong answers, but took about 37 seconds a photo, against about 14 for the original Flash model, which missed the one hard logo in its run. Those runs used partly different photo sets, so they point to a trade-off rather than a final ranking: accuracy against the wait a person will tolerate with a camera in their hand."
         ]
-      },
-      {
-        "heading": "Shipping it responsibly",
-        "paragraphs": [
-          "The first deployed version bundled the API key into the web page. I moved every model call into a server function so the key never reaches the browser, and added a daily lookup limit to control cost."
-        ]
       }
     ],
     "figures": [],
