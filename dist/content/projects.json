@@ -319,5 +319,84 @@
         "height": 971
       }
     ]
+  },
+  {
+    "id": "disinhibition",
+    "group": "academic",
+    "title": "Does the brain treat impulsivity as the far end of conscientiousness?",
+    "category": "Personality neuroscience",
+    "year": "Poster, SPSP 2023",
+    "summary": "“Does Disinhibition Share the Same Neural Correlates with Conscientiousness?” A resting-state fMRI study with Colin DeYoung.",
+    "description": [
+      "In the DSM-5’s alternative model of personality disorders, disinhibition is described as the maladaptive extreme of a normal trait, low conscientiousness. If that’s true at the level of the brain, disinhibition should be linked to the same networks as conscientiousness. I tested that with resting-state brain imaging and presented it as a poster at the SPSP 2023 Annual Convention in Atlanta."
+    ],
+    "sections": [
+      {
+        "heading": "The question",
+        "paragraphs": [
+          "Conscientiousness is thought to rest on a goal priority network (Allen and DeYoung, 2016), a broad network resembling the salience and ventral attention networks. Rueter and colleagues (2018) found that the coherence of one of its sub-networks, ICN-1, which includes the anterior insula, dorsal anterior cingulate and dorsolateral prefrontal cortex, was associated with conscientiousness. Disinhibition is also linked to the insula and prefrontal cortex through its ties to externalizing problems. So: does disinhibition show the same pattern?"
+        ]
+      },
+      {
+        "heading": "Data and methods",
+        "paragraphs": [
+          "The sample was 231 adults (49% female, mean age 25.9). Disinhibition was measured with the PID-5 and intelligence with the WAIS-IV. Resting-state MRI was processed through the GPIP pipeline, which refines the brain parcellation for each individual.",
+          "I ran two kinds of analysis, both controlling for sex, age, IQ and head motion. First, partial correlations between disinhibition and every individual connection within the salience and ventral attention networks, ICN-1, the default network and the frontoparietal network, with false discovery rate correction across the many connections. Second, global efficiency of each network, a graph measure of how well connected it is overall, computed with topological filtering and controlling for the default and frontoparietal networks."
+        ]
+      },
+      {
+        "heading": "What I found",
+        "paragraphs": [
+          "No individual connection survived false discovery rate correction. At the network level, disinhibition was significantly associated only with the global efficiency of ICN-1 (partial r = −.16, p = .015): people higher in disinhibition tended to have a less efficiently connected ICN-1, the same sub-network tied to conscientiousness."
+        ]
+      },
+      {
+        "heading": "What I take from it",
+        "paragraphs": [
+          "The result is partial support, and the effect is small, so the first conclusion is that this needs a larger sample. One interpretation is that ICN-1 reflects how goal representations in the dorsolateral prefrontal cortex control motivational salience in the insula and cingulate; disinhibition may also involve broader networks linked to psychopathology.",
+          "The habit I carry into product research is the same one: when you run many comparisons, correct for it, and report the null results alongside the one that held."
+        ]
+      }
+    ],
+    "figures": [
+      {
+        "src": "media/disinhibition-poster.webp",
+        "label": "The poster, SPSP 2023 Annual Convention",
+        "width": 1620,
+        "height": 911
+      }
+    ],
+    "facts": [
+      [
+        "Role",
+        "First author, with Colin DeYoung"
+      ],
+      [
+        "Sample",
+        "N = 231 adults"
+      ],
+      [
+        "Methods",
+        "Resting-state fMRI, partial correlations, graph efficiency, FDR"
+      ],
+      [
+        "Measures",
+        "PID-5 disinhibition, WAIS-IV"
+      ],
+      [
+        "Venue",
+        "SPSP 2023 Annual Convention, Atlanta"
+      ],
+      [
+        "Result",
+        "ICN-1 efficiency, partial r = −.16"
+      ]
+    ],
+    "resources": [],
+    "cover": "media/disinhibition.webp",
+    "width": 1620,
+    "height": 971,
+    "carouselFit": "cover",
+    "monochrome": false
   }
 ]
