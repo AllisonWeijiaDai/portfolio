@@ -31,24 +31,36 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 }
 @media (prefers-reduced-motion:reduce){.home-nav a{transition:none}}
 
-/* Profile additions: portrait and credits. */
-.profile-photo{display:block;width:88px;height:110px;object-fit:cover;border-radius:2px;margin-bottom:18px}
-.profile-credits{position:absolute;left:var(--profile-margin,5vw);right:var(--profile-margin,5vw);bottom:14px;margin:0;font-size:12px;line-height:1.5;color:var(--profile-muted,#8a8a86)}
-.profile-credits a{text-decoration:underline;text-underline-offset:2px}
-.profile-credits a:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+/* About: a static page. Three columns start at the top and fill the width; each
+   row rises in as it scrolls into view (profile.js adds .is-in). */
+.profile-static { height: auto; --profile-body-size: 16px; --profile-leading: 24px; --profile-block-gap: 28px; --profile-item-gap: 22px; }
+.profile-static .profile-stage { position: relative; height: auto; min-height: 100svh; padding: clamp(72px, 12svh, 136px) var(--profile-gutter) 40px; overflow: visible; }
+.profile-static :is(.profile-opening, .profile-dots) { display: none; }
+.profile-static .profile-columns { position: static; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px clamp(24px, 4vw, 72px); }
+.profile-static .profile-column { grid-column: auto !important; transform: none !important; display: block; }
+.profile-static .profile-details { display: block; }
+.profile-static :is(.profile-heading-label, .profile-details) { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+.profile-static .profile-heading { font-size: 13px; margin-bottom: 36px; }
+.profile-static .profile-heading::before { opacity: 1; }
+.profile-static .profile-details .profile-name { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.15; }
+.profile-static .profile-awards { display: grid; gap: var(--profile-item-gap); }
+.profile-static .profile-education, .profile-static .profile-details .profile-timezone { margin-top: 32px !important; padding-top: 0 !important; }
+.profile-photo { display: block; width: 112px; height: 140px; object-fit: cover; border-radius: 2px; margin-bottom: 20px; }
+.profile-row { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--vi-motion-ease), transform .7s var(--vi-motion-ease); }
+.profile-row.is-in { opacity: 1; transform: none; }
+.profile-credits { margin: 96px 0 0; font-size: 12px; line-height: 1.5; color: var(--profile-muted, #8a8a86); max-width: 80ch; }
+.profile-credits a { text-decoration: underline; text-underline-offset: 2px; }
+.profile-credits a:focus-visible { outline: 1px solid currentColor; outline-offset: 3px; }
+@media (max-width: 860px) { .profile-static .profile-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .profile-static .profile-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .profile-row { opacity: 1; transform: none; transition: none; } }
 
-/* Small windows keep the pinned About layout; the portrait shrinks so the
-   columns stay low and the statements above them have room (profile.js fits the type). */
-@media (max-width:1049px), (max-height:760px) {
-  html[data-device="desktop"] .profile-photo { width: 56px; height: 70px; margin-bottom: 12px; }
-  html[data-device="desktop"] .profile-columns { bottom: 52px; }
-  html[data-device="desktop"] .profile-credits { bottom: 10px; font-size: 11px; }
-}
-/* In narrow windows the three statements share one full-width slot, so each
-   still reveals in turn but has the whole width to wrap in. */
-@media (max-width:1049px) {
-  html[data-device="desktop"] .profile-statement { grid-area: 1 / 1 / 2 / -1 !important; font-size: clamp(20px, 3.4vw, 34px); }
-}
-@media (max-width:700px) and (max-aspect-ratio:3/4) {
-  .profile-credits { position: static; margin-top: 40px; }
-}
+/* The statements screen between the brain flight and Selected work. */
+.intro-statements { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; padding: 0 max(7vw, 16px); pointer-events: none; visibility: hidden; color: var(--hero-ink); }
+.intro-statement { grid-area: 1 / 1; margin: 0; max-width: 22em; font-size: clamp(28px, 4.2vw, 64px); line-height: 1.12; letter-spacing: -.035em; font-weight: 400; color: var(--hero-soft); visibility: hidden; text-wrap: pretty; }
+.intro-statement strong { font-weight: 600; color: var(--hero-ink); }
+.intro-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.intro-word-inner { display: inline-block; transform: translateY(115%); will-change: transform; }
+.intro-statements.is-static { display: block; align-content: normal; padding-top: 12vh; }
+.intro-statements.is-static .intro-statement { margin-bottom: 1em; font-size: clamp(22px, 3vw, 40px); }
+.intro-statements.is-static .intro-word-inner { transform: none; }

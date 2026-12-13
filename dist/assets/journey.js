@@ -3,6 +3,7 @@ import { finishReveals } from '../home/rise.js';
 import { revealFields, resetFieldPreviews } from '../fields/fields.js';
 import { onLanguageChange } from './language.js';
 import { createHomeZoom } from '../home/zoom.js';
+import { createStatements, statementWindows } from '../home/statements.js';
 import { pointcloudReady, setPointcloudVisible } from '../home/pointcloud.js';
 import { greetingReady } from '../home/greeting.js';
 import { pageScroll } from './page-scroll.js';
@@ -21,6 +22,11 @@ const story = document.querySelector('#device-story');
 const profile = document.querySelector('#profile');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const zoom = createHomeZoom(home);
+// The brain flight takes the first part of the opening scroll; three statements
+// follow on the white screen before Selected work rises in.
+const FLIGHT = .34, STATEMENTS_END = .96;
+const statements = createStatements(document.querySelector('.intro-statements'));
+const statementY = value => Math.round(metrics.arrival * (FLIGHT + value * (STATEMENTS_END - FLIGHT)));
 const clamp = value => Math.min(1, Math.max(0, value));
 const range = (value, start, end) => clamp((value - start) / (end - start));
 const smooth = value => value * value * (3 - 2 * value);
@@ -52,7 +58,7 @@ prepareLines();
 const snap = createFieldSnap(pageScroll, () => [
   // One landing for the completed work; the short hold then flows into the
   // device without a second stop requiring another gesture to release it.
-  { name: 'home', y: 0 }, { name: 'arrival', y: metrics.revealEnd },
+  { name: 'home', y: 0 }, ...statementWindows.map((window, index) => ({ name: 'statement-' + (index + 1), y: statementY(window.hold) })), { name: 'arrival', y: metrics.revealEnd },
 ], () => assetsReady && !document.documentElement.dataset.intro);
 
 function render() {
@@ -65,18 +71,20 @@ function render() {
   // through its own mask after the white ink fills the viewport; no fading.
   // Desktop uses 69.6vh; phones use 24vh from the same white-screen start.
   const entry = smooth(range(scrollY, metrics.arrival - metrics.height * .12, metrics.revealEnd));
-  const zoomVisible = zoom.render(current * .84, reduced.matches);
+  const flight = clamp(current / FLIGHT);
+  const zoomVisible = zoom.render(flight * .84, reduced.matches);
+  statements.render(range(current, FLIGHT, STATEMENTS_END), reduced.matches);
   // The brain flight keeps the homepage visible until its white fade is complete.
-  const homeOpacity = reduced.matches ? 1 - smooth(range(current, .08, .7)) : zoomVisible ? 1 : 0;
+  const homeOpacity = reduced.matches ? 1 - smooth(range(flight, .08, .7)) : zoomVisible ? 1 : 0;
   home.style.opacity = homeOpacity;
   setPointcloudVisible(zoomVisible || homeOpacity > 0);
-  home.inert = current > .002;
+  home.inert = flight > .002;
   fields.style.setProperty('--fields-entry', entry);
   fields.classList.toggle('is-reveal-complete', entry === 1);
   fields.inert = entry < .999 || (metrics.device ? scrollY > metrics.end : scrollY >= metrics.bottom);
   if (fields.inert) resetFieldPreviews();
   document.body.dataset.page = scrollY >= metrics.profileTop ? 'profile' : metrics.device && scrollY > metrics.end ? 'device-transition' : current >= .999 ? 'fields' : current < .002 ? 'home' : 'transition';
-  track.dataset.phase = current === 0 ? 'home' : current < .76 / .84 ? 'zoom' : current < .999 ? 'white' : 'fields';
+  track.dataset.phase = current === 0 ? 'home' : flight < .76 / .84 ? 'zoom' : current < FLIGHT ? 'white' : current < STATEMENTS_END ? 'statements' : current < .999 ? 'white' : 'fields';
 }
 function onScroll() {
   if (document.documentElement.dataset.intro) return;
