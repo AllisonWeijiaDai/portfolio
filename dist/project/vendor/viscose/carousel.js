@@ -406,12 +406,14 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
       pointer.inside = false;
     };
 
-    // Site change: the wheel steps one card per gesture instead of adding
-    // momentum. A small trackpad swipe or one mouse notch is enough, and a big
-    // swipe (with its trailing momentum events) still moves only one card.
-    // The gesture ends after a short quiet gap, or when the deltas jump back
-    // up after decaying, which is a new swipe starting.
-    let wheelSum = 0, wheelLocked = false, wheelQuiet = 0, wheelLast = 0, wheelAt = 0, wheelIndex = -1;
+    // Site change: the wheel moves the ring by distance, one card for every
+    // WHEEL_STEP px of scroll, instead of adding momentum. Tuned on a Mac
+    // trackpad: about half the pad moves one card, a full-length swipe about
+    // two. A mouse notch (one large first event) moves one card. Leftover
+    // distance is dropped after a short quiet gap, and one gesture moves at
+    // most WHEEL_MAX cards, so a hard flick cannot run away.
+    const WHEEL_STEP = 200, WHEEL_MAX = 3;
+    let wheelSum = 0, wheelSteps = 0, wheelQuiet = 0, wheelIndex = -1, wheelFresh = true;
     const onWheel = (e) => {
       invalidate();
       if (!interactive) return;
@@ -419,20 +421,19 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
       // Trackpads send horizontal deltas too; take whichever dominates.
       const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
       const size = Math.abs(d) * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 600 : 1);
-      const now = performance.now();
       clearTimeout(wheelQuiet);
-      wheelQuiet = setTimeout(() => { wheelLocked = false; wheelSum = 0; wheelLast = 0; }, 240);
-      if (wheelLocked && now - wheelAt > 320 && size > wheelLast * 1.8 && size > 6) wheelLocked = false;
-      wheelLast = size;
-      if (wheelLocked) return;
+      wheelQuiet = setTimeout(() => { wheelSum = 0; wheelSteps = 0; wheelFresh = true; }, 240);
+      const notch = wheelFresh && size >= 60;
+      wheelFresh = false;
       wheelSum += Math.sign(d) * size;
-      if (Math.abs(wheelSum) < 12) return;
+      if (!notch && Math.abs(wheelSum) < WHEEL_STEP) return;
+      if (wheelSteps >= WHEEL_MAX) return;
+      const direction = Math.sign(wheelSum);
+      wheelSum = notch ? 0 : wheelSum - direction * WHEEL_STEP;
+      wheelSteps++;
       const count = Math.round(params.count);
       const from = picking && wheelIndex >= 0 ? wheelIndex : Math.max(0, announced);
-      wheelIndex = (((from + Math.sign(wheelSum)) % count) + count) % count;
-      wheelSum = 0;
-      wheelLocked = true;
-      wheelAt = now;
+      wheelIndex = (((from + direction) % count) + count) % count;
       settling = false;
       spinVel = 0;
       select(wheelIndex);
