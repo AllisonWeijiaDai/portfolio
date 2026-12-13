@@ -412,7 +412,7 @@ export function createUpstreamCarousel({ canvas, works, listEl, loaderEl, reduce
     // two. A mouse notch (one large first event) moves one card. Leftover
     // distance is dropped after a short quiet gap, and one gesture moves at
     // most WHEEL_MAX cards, so a hard flick cannot run away.
-    const WHEEL_STEP = 200, WHEEL_MAX = 3;
+    const WHEEL_STEP = 260, WHEEL_MAX = 3;
     let wheelSum = 0, wheelSteps = 0, wheelQuiet = 0, wheelIndex = -1, wheelFresh = true;
     const onWheel = (e) => {
       invalidate();
