@@ -40,7 +40,8 @@ function splitWords(paragraph) {
 
 export function createStatements(section) {
   const blocks = [...section.querySelectorAll('.intro-block')].map(paragraph => ({ paragraph, words: splitWords(paragraph) }));
-  createAskScramble(section.querySelector('.intro-ask'));
+  // The lead line and the closing question scramble under the cursor.
+  section.querySelectorAll('.intro-lead, .intro-ask').forEach(createAskScramble);
   let last = '';
   return {
     render(progress, reduced) {
@@ -67,7 +68,7 @@ export function createStatements(section) {
   };
 }
 
-// "What should we learn about your users?" scrambles under the cursor, like the
+// The lead line and "What should we learn about your users?" scramble under the cursor, like the
 // greeting on the opening screen. Each letter keeps its measured width, so the
 // swapped characters never move the line.
 const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!<>-_/[{}]=+*^?#|';
@@ -119,7 +120,7 @@ export function createAskScramble(block) {
     if (event.pointerType === 'touch' || getComputedStyle(block).visibility === 'hidden') return;
     const now = performance.now();
     const size = parseFloat(getComputedStyle(block).fontSize);
-    const radius = Math.max(50, size * 2.4);
+    const radius = Math.max(55, Math.min(170, size * .8 + 40));
     let touched = false;
     for (const glyph of glyphs) {
       if (/\s/.test(glyph.char)) continue;
