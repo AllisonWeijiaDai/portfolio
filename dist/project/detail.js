@@ -40,6 +40,12 @@ function descriptionMarkup(project) {
  return intro+sections;
 }
 
+// Optional reference list in APA style, with DOI links.
+function referencesMarkup(project) {
+ if (!project.references?.length) return '';
+ return '<section class="work-references"><h2>References</h2><ul>' + project.references.map(ref => '<li>' + escape(ref.text) + (safeURL(ref.href) ? ' <a href="' + safeURL(ref.href) + '" target="_blank" rel="noopener noreferrer">' + escape(ref.href) + '</a>' : '') + '</li>').join('') + '</ul></section>';
+}
+
 let resizeObserver;
 let layoutFrame;
 let observedRoot;
@@ -180,7 +186,7 @@ export function renderProjectDetail({ project, index = 0, projects = [], preserv
         <nav class="work-next" aria-label="${text('More projects', '更多项目')}"><a href="${indexURL(project.id)}" data-surface="project">${text('All work', '全部作品')}</a>${next ? `<a href="${detailURL(next.id)}" data-next-project>${text('Next project', '下一个项目')}: ${escape(next.title)}</a>` : ''}</nav>
       </div>
     </div>
-    <aside class="work-information" aria-label="${text('About this project', '关于这个项目')}"><div class="work-description">${descriptionMarkup(project)}</div>${factColumns(facts)}<nav class="work-resources" aria-label="${text('Project resources', '项目资料')}">${(project.resources || []).map(resourceMarkup).join('')}</nav></aside>
+    <aside class="work-information" aria-label="${text('About this project', '关于这个项目')}"><div class="work-description">${descriptionMarkup(project)}</div>${factColumns(facts)}<nav class="work-resources" aria-label="${text('Project resources', '项目资料')}">${(project.resources || []).map(resourceMarkup).join('')}</nav>${referencesMarkup(project)}</aside>
   </div>`, preserveMedia);
   ensureViewer(root);
   resizeObserver?.disconnect();

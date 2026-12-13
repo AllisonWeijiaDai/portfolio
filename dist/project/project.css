@@ -246,3 +246,11 @@ html.work-zoom-open,body:has(.work-zoom[open]) { overflow:hidden; }
 .work-description .work-section{margin-top:2.4em}
 .work-description .work-section h2{margin:0 0 .7em;font:inherit;font-weight:600;color:var(--vi-ink)}
 .work-gallery .work-media+.work-media{margin-top:40px}
+
+/* Reference list at the end of a case study. */
+.work-references{margin-top:48px;padding-top:24px;border-top:1px solid var(--vi-line)}
+.work-references h2{margin:0 0 14px;font:inherit;font-weight:600;color:var(--vi-ink)}
+.work-references ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.work-references li{padding-left:2em;text-indent:-2em;font-size:14px;line-height:1.5;color:var(--vi-text-secondary)}
+.work-references a{color:inherit;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere}
+.work-references a:focus-visible{outline:1px solid currentColor;outline-offset:2px}

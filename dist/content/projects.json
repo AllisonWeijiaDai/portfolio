@@ -7,7 +7,7 @@
     "year": "Epico, EpicTopia",
     "summary": "Journals are life stories in draft. The Narrative-Affective Coding System helps Epico’s AI read them back to people.",
     "description": [
-      "Psychologists call it narrative identity: the evolving story each of us tells about how we became who we are and where we are heading (McAdams and McLean, 2013). A journal is that story in drafts, full of scenes but missing the thread that connects them. Epico’s promise is to hand the thread back. Early AI insights sounded plausible but often told people nothing new, so I designed the Narrative-Affective Coding System that now sits between a person’s entries and every insight the AI writes."
+      "Psychologists call it narrative identity: the evolving story each of us tells about how we became who we are and where we are heading (McAdams & McLean, 2013). A journal is that story in drafts, full of scenes but missing the thread that connects them. Epico’s promise is to hand the thread back. Early AI insights sounded plausible but often told people nothing new, so I designed the Narrative-Affective Coding System that now sits between a person’s entries and every insight the AI writes."
     ],
     "facts": [
       [
@@ -49,7 +49,7 @@
       {
         "heading": "Reading a journal as a life story",
         "paragraphs": [
-          "Research on narrative identity shows which features of a life story go with well-being: seeing yourself as the one who acts rather than the one things happen to (Adler, 2012), making meaning out of hard moments instead of just recording them, stories where a bad event turns toward something good, and a story that hangs together across time (Baerger and McAdams, 1999). Those findings became the design brief.",
+          "Research on narrative identity shows which features of a life story go with well-being: seeing yourself as the one who acts rather than the one things happen to (Adler, 2012), making meaning out of hard moments instead of just recording them, stories where a bad event turns toward something good, and a story that hangs together across time (Baerger & McAdams, 1999). Those findings became the design brief.",
           "Each one has a home in the system. The people in someone’s life become recurring characters, tracked across entries with how each kind of moment with them tends to feel. Meaning-making becomes the appraisal chain. Entries that turn from negative to positive are kept as small redemption scenes. Agency is coded in every reflective entry, so the app can notice when someone’s language moves from “I should” and “I have to” toward “I decided”. Recurring concerns become narrative threads phrased in the person’s own words, and each week or month gets a short summary of what that stretch was about, like a chapter title.",
           "The aim isn’t to tell people who they are. It’s to let them see the story they’re already writing, so they can decide what the next chapter should be."
         ]
@@ -127,6 +127,20 @@
         "label": "Which insights appear after each entry, 7, 30 and 90 days",
         "width": 1620,
         "height": 971
+      }
+    ],
+    "references": [
+      {
+        "text": "Adler, J. M. (2012). Living into the story: Agency and coherence in a longitudinal study of narrative identity development and mental health over the course of psychotherapy. Journal of Personality and Social Psychology, 102(2), 367–389.",
+        "href": "https://doi.org/10.1037/a0025289"
+      },
+      {
+        "text": "Baerger, D. R., & McAdams, D. P. (1999). Life story coherence and its relation to psychological well-being. Narrative Inquiry, 9(1), 69–96.",
+        "href": "https://doi.org/10.1075/ni.9.1.05bae"
+      },
+      {
+        "text": "McAdams, D. P., & McLean, K. C. (2013). Narrative identity. Current Directions in Psychological Science, 22(3), 233–238.",
+        "href": "https://doi.org/10.1177/0963721413475622"
       }
     ]
   },
@@ -268,7 +282,7 @@
         "heading": "The theory in one idea",
         "paragraphs": [
           "The theory’s central construct is functional coherence, and it has two parts. Structural integration asks whether a person’s goals and values support each other or get in each other’s way. Regulatory effectiveness asks whether the person is actually making progress toward them. Someone can have well-organized goals and still be stuck, or be making progress in one area while an unresolved conflict keeps sending error signals in another.",
-          "It connects to Cybernetic Value Fulfillment Theory (DeYoung and Tiberius, 2023), which defines well-being as fulfilling values that fit together. Because identity-level goals sit at the top of the goal hierarchy, the theory predicts they matter most."
+          "It connects to Cybernetic Value Fulfillment Theory (DeYoung & Tiberius, 2023), which defines well-being as fulfilling values that fit together. Because identity-level goals sit at the top of the goal hierarchy, the theory predicts they matter most."
         ]
       },
       {
@@ -352,7 +366,7 @@
       {
         "heading": "The question",
         "paragraphs": [
-          "Conscientiousness is thought to rest on a goal priority network (Allen and DeYoung, 2016), a broad network resembling the salience and ventral attention networks. Rueter and colleagues (2018) found that the coherence of one of its sub-networks, ICN-1, which includes the anterior insula, dorsal anterior cingulate and dorsolateral prefrontal cortex, was associated with conscientiousness. Disinhibition is also linked to the insula and prefrontal cortex through its ties to externalizing problems. So: does disinhibition show the same pattern?"
+          "Conscientiousness is thought to rest on a goal priority network (Allen & DeYoung, 2016), a broad network resembling the salience and ventral attention networks. Rueter and colleagues (2018) found that the coherence of one of its sub-networks, ICN-1, which includes the anterior insula, dorsal anterior cingulate and dorsolateral prefrontal cortex, was associated with conscientiousness. Disinhibition is also linked to the insula and prefrontal cortex through its ties to externalizing problems. So: does disinhibition show the same pattern?"
         ]
       },
       {
