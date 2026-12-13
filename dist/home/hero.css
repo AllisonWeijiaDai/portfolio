@@ -46,7 +46,7 @@ html[data-intro="loading"] .home-nav,html[data-intro="morphing"] .home-nav{visib
 .profile-static .profile-heading { font-size: 13px; margin-bottom: 32px; }
 .profile-static .profile-heading::before { opacity: 1; }
 .profile-static .profile-details .profile-name { font-size: clamp(22px, 2.2vw, 32px); line-height: 1.15; }
-.profile-static .profile-awards { display: grid; gap: var(--profile-item-gap); }
+.profile-static .profile-awards { display: grid; gap: var(--profile-item-gap); flex: none !important; align-content: start !important; }
 .profile-static .profile-education, .profile-static .profile-details .profile-timezone { margin-top: 28px !important; padding-top: 0 !important; }
 .profile-photo { display: block; width: 104px; height: 130px; object-fit: cover; border-radius: 2px; margin-bottom: 18px; }
 .profile-row { opacity: 0; transform: translateY(24px); transition: opacity .6s var(--vi-motion-ease), transform .6s var(--vi-motion-ease); }

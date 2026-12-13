@@ -24,8 +24,13 @@ function fit() {
   if (!pinned()) return;
   const top = group.offsetTop;
   const available = stage.clientHeight - top - (credits?.offsetHeight || 0) - 40;
-  const scale = Math.min(1.2, available / group.scrollHeight);
-  group.style.setProperty('--about-scale', scale.toFixed(4));
+  // The group's width depends on the scale, and its height on the width, so settle in a few passes.
+  let scale = 1;
+  for (let pass = 0; pass < 4; pass++) {
+    group.style.setProperty('--about-scale', scale.toFixed(4));
+    scale = Math.min(1.2, scale * available / (group.scrollHeight * scale));
+  }
+  group.style.setProperty('--about-scale', Math.min(scale, available / group.scrollHeight).toFixed(4));
 }
 // Group rows into visual lines, top to bottom, so each line appears together.
 function measureLines() {
