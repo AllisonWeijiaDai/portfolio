@@ -56,6 +56,18 @@ addEventListener('pointermove', event => {
   Object.assign(pointer, { px: x, py: y, x, y, on: true, t: performance.now() });
 }, { passive: true });
 addEventListener('pointerout', event => { if (!event.relatedTarget) { pointer.on = false; pointer.px = null; } });
+// Fingers: pointer events stop once the browser starts scrolling, so follow the
+// raw touches instead. A swipe across the brain pushes points like the cursor does.
+const follow = touch => {
+  const box = canvas.getBoundingClientRect();
+  const x = touch.clientX - box.left, y = touch.clientY - box.top;
+  if (pointer.px != null) pointer.speed = Math.min(60, Math.hypot(x - pointer.px, y - pointer.py) * 1.4);
+  Object.assign(pointer, { px: x, py: y, x, y, on: true, t: performance.now() });
+};
+addEventListener('touchstart', event => { pointer.px = null; follow(event.touches[0]); }, { passive: true });
+addEventListener('touchmove', event => follow(event.touches[0]), { passive: true });
+addEventListener('touchend', () => { pointer.on = false; pointer.px = null; }, { passive: true });
+addEventListener('touchcancel', () => { pointer.on = false; pointer.px = null; }, { passive: true });
 
 // Text that overlaps the brain is drawn a second time in blue, clipped to the
 // brain's screen outline. The copy follows the scramble effect through a MutationObserver.
