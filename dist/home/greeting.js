@@ -87,8 +87,37 @@ function prepare(line) {
   line.prepared = true;
 }
 
+function roll(item, now) {
+  item.glyph.textContent = item.alternatives[Math.floor(Math.random() * item.alternatives.length)];
+  item.glyph.style.setProperty('--glyph-accent', accents[Math.floor(Math.random() * accents.length)]);
+  item.glyph.classList.toggle('is-framed', Math.random() < .42);
+  item.glyph.classList.add('is-noisy');
+  item.nextChange = now + CHANGE_INTERVAL;
+}
+
+// Touch screens have no hover, so a tap sends a scramble wave out from the finger.
+function burst(x, y) {
+  if (reducedMotion.matches || document.documentElement.dataset.intro || document.querySelector('.homepage')?.inert) return;
+  const now = performance.now();
+  for (const line of lines) {
+    if (!line.prepared) prepare(line);
+    line.element.classList.add('is-scrambling');
+    for (const item of line.glyphs) {
+      if (item.fixed) continue;
+      const distance = Math.hypot(x - item.x, y - item.y);
+      item.noisy = true;
+      item.burstAt = now + Math.min(420, distance * 1.1);
+      item.nextChange = item.burstAt;
+      item.recoverAt = item.burstAt + 650 + Math.random() * 400;
+      item.glyph.classList.remove('is-fading');
+    }
+  }
+  if (!frame) frame = requestAnimationFrame(tick);
+}
+
 function restoreGlyph(item) {
   item.noisy = false;
+  item.burstAt = 0;
   item.glyph.textContent = item.char;
   item.glyph.classList.remove('is-noisy', 'is-framed', 'is-fading');
   item.glyph.style.removeProperty('--glyph-accent');
@@ -103,6 +132,11 @@ function tick(now) {
       if (!item.noisy) continue;
       if (now >= item.recoverAt) { restoreGlyph(item); continue; }
       active = running = true;
+      // A tap starts a wave: each glyph waits for it, then keeps re-rolling.
+      if (item.burstAt) {
+        if (now < item.burstAt) continue;
+        if (now >= item.nextChange) roll(item, now);
+      }
       item.glyph.classList.toggle('is-fading', item.recoverAt - now < FADE_DURATION);
     }
     if (!active && line.element.classList.contains('is-scrambling')) settle(line);
@@ -157,6 +191,16 @@ greeting.addEventListener('pointermove', disturb);
 greeting.addEventListener('pointerenter', disturb);
 greeting.addEventListener('pointerleave', () => { previousPointer = null; });
 greeting.addEventListener('pointerdown', settleAll);
+let tapStart = null;
+greeting.addEventListener('pointerdown', event => {
+  tapStart = event.pointerType === 'mouse' ? null : { x: event.clientX, y: event.clientY, t: event.timeStamp };
+});
+greeting.addEventListener('pointerup', event => {
+  if (!tapStart) return;
+  const tap = Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) < 12 && event.timeStamp - tapStart.t < 600;
+  tapStart = null;
+  if (tap) burst(event.clientX, event.clientY);
+});
 greeting.addEventListener('pointercancel', settleAll);
 window.addEventListener('blur', settleAll);
 window.addEventListener('resize', () => { settleAll(); alignVisibleLeftEdges(); }, { passive: true });

@@ -108,14 +108,45 @@ export function createAskScramble(block) {
     for (const glyph of glyphs) {
       if (!glyph.until) continue;
       if (now >= glyph.until) {
-        glyph.until = 0; glyph.span.textContent = glyph.char;
+        glyph.until = 0; glyph.burstAt = 0; glyph.span.textContent = glyph.char;
         glyph.span.classList.remove('is-noisy', 'is-framed');
         continue;
       }
       running = true;
+      if (glyph.burstAt && now >= glyph.burstAt && now >= glyph.next) {
+        const pool = glyph.alternatives || ALPHABET;
+        glyph.span.textContent = pool[Math.floor(Math.random() * pool.length)];
+        glyph.span.style.setProperty('--glyph-accent', ACCENTS[Math.floor(Math.random() * ACCENTS.length)]);
+        glyph.span.classList.toggle('is-framed', Math.random() < .42);
+        glyph.span.classList.add('is-noisy');
+        glyph.next = now + 95;
+      }
     }
     frame = running ? requestAnimationFrame(tick) : 0;
   };
+  // Touch screens have no hover: a tap on the line sends a scramble wave out from the finger.
+  let tapStart = null;
+  addEventListener('pointerdown', event => {
+    tapStart = event.pointerType === 'mouse' ? null : { x: event.clientX, y: event.clientY, t: event.timeStamp };
+  }, { passive: true });
+  addEventListener('pointerup', event => {
+    if (!tapStart) return;
+    const tap = Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) < 12 && event.timeStamp - tapStart.t < 600;
+    tapStart = null;
+    if (!tap || getComputedStyle(block).visibility === 'hidden') return;
+    const area = block.getBoundingClientRect();
+    if (event.clientX < area.left - 24 || event.clientX > area.right + 24 || event.clientY < area.top - 24 || event.clientY > area.bottom + 24) return;
+    const now = performance.now();
+    for (const glyph of glyphs) {
+      if (/\s/.test(glyph.char)) continue;
+      const box = glyph.span.getBoundingClientRect();
+      const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
+      glyph.burstAt = now + Math.min(420, distance * 1.1);
+      glyph.next = glyph.burstAt;
+      glyph.until = glyph.burstAt + 650 + Math.random() * 400;
+    }
+    if (!frame) frame = requestAnimationFrame(tick);
+  }, { passive: true });
   addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || getComputedStyle(block).visibility === 'hidden') return;
     const now = performance.now();
