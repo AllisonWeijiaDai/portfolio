@@ -27,9 +27,10 @@ export function createCaptionLayout(caption, overview, controls, phone) {
     const key = [project.id, caption.offsetWidth, style.fontSize, style.lineHeight, innerHeight].join(':');
     if (key !== measuredKey) {
       reference.style.width = `${caption.getBoundingClientRect().width}px`;
-      title.textContent = project.layoutReference.title;
-      category.textContent = project.layoutReference.category;
-      year.textContent = project.layoutReference.year;
+      const ref = project.layoutReference || project;
+      title.textContent = ref.title || '';
+      category.textContent = ref.category || '';
+      year.textContent = ref.year || '';
       referenceHeight = reference.getBoundingClientRect().height;
       measuredKey = key;
     }
