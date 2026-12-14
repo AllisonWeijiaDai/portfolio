@@ -41,7 +41,12 @@ function splitWords(paragraph) {
 export function createStatements(section) {
   const blocks = [...section.querySelectorAll('.intro-block')].map(paragraph => ({ paragraph, words: splitWords(paragraph) }));
   // The lead line and the closing question scramble under the cursor.
-  section.querySelectorAll('.intro-lead, .intro-ask').forEach(createAskScramble);
+  const waves = new Map();
+  section.querySelectorAll('.intro-lead, .intro-ask').forEach(block => waves.set(block, createAskScramble(block)));
+  // Touch screens: each scrambling line plays its wave once, the first time it
+  // has fully risen, as a hint that it reacts to a tap.
+  const hinted = new Set();
+  const touch = matchMedia('(hover: none)').matches;
   let last = '';
   return {
     render(progress, reduced) {
@@ -56,6 +61,11 @@ export function createStatements(section) {
         const inProgress = range(progress, enter[0], enter[1]);
         const outProgress = range(progress, exit[0], exit[1]);
         paragraph.style.visibility = inProgress > 0 && outProgress < 1 ? 'visible' : 'hidden';
+        const wave = waves.get(paragraph);
+        if (touch && wave && inProgress >= 1 && outProgress <= 0 && !hinted.has(paragraph)) {
+          hinted.add(paragraph);
+          setTimeout(() => wave.hint(), 350);
+        }
         const spread = .5, total = words.length;
         words.forEach((word, wordIndex) => {
           const offset = wordIndex / Math.max(1, total - 1) * spread;
@@ -136,17 +146,20 @@ export function createAskScramble(block) {
     if (!tap || getComputedStyle(block).visibility === 'hidden') return;
     const area = block.getBoundingClientRect();
     if (event.clientX < area.left - 24 || event.clientX > area.right + 24 || event.clientY < area.top - 24 || event.clientY > area.bottom + 24) return;
+    wave(event.clientX, event.clientY);
+  }, { passive: true });
+  function wave(x, y) {
     const now = performance.now();
     for (const glyph of glyphs) {
       if (/\s/.test(glyph.char)) continue;
       const box = glyph.span.getBoundingClientRect();
-      const distance = Math.hypot(event.clientX - (box.left + box.width / 2), event.clientY - (box.top + box.height / 2));
+      const distance = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2));
       glyph.burstAt = now + Math.min(420, distance * 1.1);
       glyph.next = glyph.burstAt;
       glyph.until = glyph.burstAt + 650 + Math.random() * 400;
     }
     if (!frame) frame = requestAnimationFrame(tick);
-  }, { passive: true });
+  }
   addEventListener('pointermove', event => {
     if (event.pointerType === 'touch' || getComputedStyle(block).visibility === 'hidden') return;
     const now = performance.now();
@@ -172,4 +185,5 @@ export function createAskScramble(block) {
     }
     if (touched && !frame) frame = requestAnimationFrame(tick);
   }, { passive: true });
+  return { hint() { if (getComputedStyle(block).visibility === 'hidden') return; const box = block.getBoundingClientRect(); wave(box.left, box.top + box.height / 2); } };
 }

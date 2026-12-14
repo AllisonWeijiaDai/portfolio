@@ -210,3 +210,20 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) settl
 reducedMotion.addEventListener('change', settleAll);
 export const greetingReady = document.fonts.ready.then(() => { settleAll(); alignVisibleLeftEdges(); });
 alignVisibleLeftEdges();
+
+// On touch screens, play the wave once after the intro so people learn the
+// title reacts to a tap.
+if (matchMedia('(hover: none)').matches) {
+  const hint = () => {
+    if (document.documentElement.dataset.intro) return;
+    observer.disconnect();
+    setTimeout(() => {
+      if (scrollY > 40) return;
+      const box = heading.getBoundingClientRect();
+      burst(box.left, box.top + box.height / 2);
+    }, 700);
+  };
+  const observer = new MutationObserver(hint);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-intro'] });
+  hint();
+}
