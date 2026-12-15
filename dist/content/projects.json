@@ -360,7 +360,7 @@
     "year": "Poster, SPSP 2023",
     "summary": "“Does Disinhibition Share the Same Neural Correlates with Conscientiousness?” A resting-state fMRI study with Colin DeYoung.",
     "description": [
-      "In the DSM-5’s alternative model of personality disorders, disinhibition is described as the maladaptive extreme of a normal trait, low conscientiousness. If that’s true at the level of the brain, disinhibition should be linked to the same networks as conscientiousness. I tested that with resting-state brain imaging and presented it as a poster at the SPSP 2023 Annual Convention in Atlanta."
+      "In the DSM-5’s alternative model of personality disorders, disinhibition is described as the maladaptive extreme of a normal trait, low conscientiousness. If that’s true at the level of the brain, disinhibition should be linked to the same networks as conscientiousness. I analyzed resting-state fMRI data in MATLAB to test whether disinhibition shares the same neural correlates as conscientiousness, and presented the work as a poster at the SPSP 2023 Annual Convention in Atlanta."
     ],
     "sections": [
       {
@@ -409,7 +409,7 @@
       ],
       [
         "Methods",
-        "Resting-state fMRI, partial correlations, graph efficiency, FDR"
+        "Resting-state fMRI in MATLAB, partial correlations, graph efficiency, FDR"
       ],
       [
         "Measures",
