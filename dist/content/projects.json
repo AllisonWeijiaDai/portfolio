@@ -600,9 +600,9 @@
     "title": "Want to get jacked? Let’s do the math first.",
     "category": "AI prototype",
     "year": "Personal project",
-    "summary": "MacroMinimal: a calorie and macro tracker that works out your energy needs, then helps you plan a cut or a bulk with an AI coach.",
+    "summary": "MacroTracker: a calorie and macro tracker that works out your energy needs, then helps you plan a cut or a bulk with an AI coach.",
     "description": [
-      "Food logging is tedious, and tedious habits get dropped. MacroMinimal is a calorie and macro tracker built around one question: how much of the typing can AI take over while the person stays in control of what gets logged?"
+      "Food logging is tedious, and tedious habits get dropped. MacroTracker is a calorie and macro tracker built around one question: how much of the typing can AI take over while the person stays in control of what gets logged?"
     ],
     "sections": [
       {
