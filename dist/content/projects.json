@@ -595,7 +595,7 @@
     "monochrome": false
   },
   {
-    "id": "macrominimal",
+    "id": "macrotracker",
     "group": "build",
     "title": "Want to get jacked? Let’s do the math first.",
     "category": "AI prototype",
@@ -672,7 +672,7 @@
         "label": "Source on GitHub"
       }
     ],
-    "cover": "media/macrominimal.webp",
+    "cover": "media/macrotracker.webp",
     "width": 1620,
     "height": 971,
     "carouselFit": "cover",

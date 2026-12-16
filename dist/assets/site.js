@@ -7,6 +7,8 @@ export function routePath(value = location) {
  return url.pathname.slice(basePath.length);
 }
 // Display order of the case studies.
-export const projectIds = Object.freeze(["coding-system", "goals", "onboarding", "dissertation", "disinhibition", "p-factor", "metallens", "macrominimal"]);
-export const normalizeProjectId = id => typeof id !== 'string' ? null : projectIds.includes(id) ? id : null;
+export const projectIds = Object.freeze(["coding-system", "goals", "onboarding", "dissertation", "disinhibition", "p-factor", "metallens", "macrotracker"]);
+// Old ids that were renamed, so links already shared still open the right project.
+const renamedProjectIds = { macrominimal: 'macrotracker' };
+export const normalizeProjectId = id => typeof id !== 'string' ? null : projectIds.includes(id) ? id : renamedProjectIds[id] || null;
 export const isProjectId = id => normalizeProjectId(id) !== null;
